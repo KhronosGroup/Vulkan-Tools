@@ -218,7 +218,7 @@ jobs:
                   ${{ github.workspace }}/external/Vulkan-Headers/build/install
                   ${{ github.workspace }}/external/googletest/build/install
                   ${{ github.workspace }}/external/Vulkan-Loader/build/install
-                  ${{ github.workspace }}/external/MoltenVK/build/install
+                  ${{ github.workspace }}/external/KosmicKrisp/install
                 key: macos-dependencies-${{ hashfiles('scripts/known_good.json') }}
 
             - name: Configure
@@ -249,7 +249,7 @@ jobs:
                   ${{ github.workspace }}/external/Vulkan-Headers/build/install
                   ${{ github.workspace }}/external/googletest/build/install
                   ${{ github.workspace }}/external/Vulkan-Loader/build/install
-                  ${{ github.workspace }}/external/MoltenVK/build/install
+                  ${{ github.workspace }}/external/KosmicKrisp/install
                 key: macos-dependencies-${{ hashfiles('scripts/known_good.json') }}
 
     android:

@@ -10,12 +10,12 @@
             "commit": "v1.4.369"
         },
         {
-            "name": "MoltenVK",
-            "url": "https://github.com/KhronosGroup/MoltenVK/releases/download/{release}/MoltenVK-macos.tar",
-            "sub_dir": "MoltenVK",
-            "build_dir": "MoltenVK/download",
-            "install_dir": "MoltenVK/install",
-            "release": "v1.4.2",
+            "name": "KosmicKrisp",
+            "url": "https://github.com/LunarG/KosmicKrisp/releases/download/{release}/KosmicKrisp-macos-arm64.tar.gz",
+            "sub_dir": "KosmicKrisp",
+            "build_dir": "KosmicKrisp/download",
+            "install_dir": "KosmicKrisp/install",
+            "release": "v1.4.368.0",
             "build_platforms": [
                 "darwin"
             ]
@@ -67,7 +67,7 @@
     ],
     "install_names": {
         "Vulkan-Headers": "VULKAN_HEADERS_INSTALL_DIR",
-        "MoltenVK": "MOLTENVK_REPO_ROOT",
+        "KosmicKrisp": "KOSMIC_KRISP_REPO_ROOT",
         "googletest": "GOOGLETEST_INSTALL_DIR",
         "Vulkan-Loader": "VULKAN_LOADER_INSTALL_DIR"
     }
