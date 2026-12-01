@@ -554,6 +554,7 @@ struct demo {
     bool use_break;
     bool suppress_popups;
     bool force_errors;
+    bool force_crash;
 
     VkDebugUtilsMessengerEXT dbg_messenger;
 
@@ -3958,7 +3959,7 @@ static void demo_init_vk(struct demo *demo) {
     }
     // Look for validation layers
     VkBool32 validation_found = 0;
-    if (demo->validate) {
+    if (demo->validate || demo->force_crash) {
         err = vkEnumerateInstanceLayerProperties(&instance_layer_count, NULL);
         assert(!err);
 
@@ -3967,16 +3968,29 @@ static void demo_init_vk(struct demo *demo) {
             err = vkEnumerateInstanceLayerProperties(&instance_layer_count, instance_layers);
             assert(!err);
 
-            validation_found = demo_check_layers(ARRAY_SIZE(instance_validation_layers), instance_validation_layers,
-                                                 instance_layer_count, instance_layers);
-            if (validation_found) {
-                demo->enabled_layer_count = ARRAY_SIZE(instance_validation_layers);
-                demo->enabled_layers[0] = "VK_LAYER_KHRONOS_validation";
+            if (demo->validate) {
+                validation_found = demo_check_layers(ARRAY_SIZE(instance_validation_layers), instance_validation_layers,
+                                                     instance_layer_count, instance_layers);
+                if (validation_found) {
+                    demo->enabled_layers[demo->enabled_layer_count++] = "VK_LAYER_KHRONOS_validation";
+                }
+            }
+            if (demo->force_crash) {
+                char *instance_crash_layers[] = {"VK_LAYER_LUNARG_crash_dump"};
+                if (demo_check_layers(ARRAY_SIZE(instance_crash_layers), instance_crash_layers, instance_layer_count,
+                                      instance_layers)) {
+                    demo->enabled_layers[demo->enabled_layer_count++] = "VK_LAYER_LUNARG_crash_dump";
+                } else {
+                    ERR_EXIT(
+                        "vkEnumerateInstanceLayerProperties failed to find required crash diagnostic layer.\n\n"
+                        "Please install the Vulkan SDK or the crash diagnostic layer to use --force_crash.\n",
+                        "vkCreateInstance Failure");
+                }
             }
             free(instance_layers);
         }
 
-        if (!validation_found) {
+        if (demo->validate && !validation_found) {
             ERR_EXIT(
                 "vkEnumerateInstanceLayerProperties failed to find required validation layer.\n\n"
                 "Please look at the Getting Started guide for additional information.\n",
@@ -4794,6 +4808,10 @@ static void demo_init(struct demo *demo, int argc, char **argv) {
             demo->force_errors = true;
             continue;
         }
+        if (strcmp(argv[i], "--force_crash") == 0) {
+            demo->force_crash = true;
+            continue;
+        }
         if ((strcmp(argv[i], "--wsi") == 0) && (i < argc - 1)) {
             size_t argc_len = strlen(argv[i + 1]);
             for (size_t argc_i = 0; argc_i < argc_len; argc_i++) {
@@ -4881,6 +4899,7 @@ static void demo_init(struct demo *demo, int argc, char **argv) {
             "\t[--present_mode <present mode enum>]\n"
             "\t[--width <width>] [--height <height>]\n"
             "\t[--force_errors]\n"
+            "\t[--force_crash]\n"
             "\t[--wsi <%s>]\n"
             "\t<present_mode_enum>\n"
             "\t\tVK_PRESENT_MODE_IMMEDIATE_KHR = %d\n"
@@ -4919,6 +4938,17 @@ static void demo_init(struct demo *demo, int argc, char **argv) {
     mat4x4_identity(demo->model_matrix);
 
     demo->projection_matrix[1][1] *= -1;  // Flip projection matrix from GL to Vulkan orientation.
+
+    if (demo->force_crash) {
+        /* With the crash diagnostic layer enabled, deliberately dereference a
+         * NULL pointer so the layer can dump the call stack and verify the
+         * crash diagnostic setup is working. This mirrors --force_errors for
+         * the validation layer. */
+        fprintf(stderr, "vkcube: --force_crash requested, triggering a deliberate crash\n");
+        fflush(stderr);
+        volatile int *crash_ptr = (volatile int *)0;
+        *crash_ptr = 0xdead;
+    }
 }
 
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
