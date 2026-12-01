@@ -6323,7 +6323,11 @@ void DumpVkPhysicalDeviceHostImageCopyProperties(Printer& p, std::string name, c
     p.SetMinKeyWidth(31);
     p.PrintKeyValue("copySrcLayoutCount", obj.copySrcLayoutCount);
     if (obj.copySrcLayoutCount == 0 || obj.pCopySrcLayouts == nullptr) {
-        p.PrintKeyString("pCopySrcLayouts", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pCopySrcLayouts", 0);
+        } else {
+            p.PrintKeyString("pCopySrcLayouts", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pCopySrcLayouts", obj.copySrcLayoutCount);
         for (uint32_t i = 0; i < obj.copySrcLayoutCount; i++) {
@@ -6332,7 +6336,11 @@ void DumpVkPhysicalDeviceHostImageCopyProperties(Printer& p, std::string name, c
     }
     p.PrintKeyValue("copyDstLayoutCount", obj.copyDstLayoutCount);
     if (obj.copyDstLayoutCount == 0 || obj.pCopyDstLayouts == nullptr) {
-        p.PrintKeyString("pCopyDstLayouts", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pCopyDstLayouts", 0);
+        } else {
+            p.PrintKeyString("pCopyDstLayouts", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pCopyDstLayouts", obj.copyDstLayoutCount);
         for (uint32_t i = 0; i < obj.copyDstLayoutCount; i++) {
@@ -6450,7 +6458,11 @@ void DumpVkPhysicalDeviceLayeredApiPropertiesListKHR(Printer& p, std::string nam
     p.SetMinKeyWidth(15);
     p.PrintKeyValue("layeredApiCount", obj.layeredApiCount);
     if (obj.layeredApiCount == 0 || obj.pLayeredApis == nullptr) {
-        p.PrintKeyString("pLayeredApis", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pLayeredApis", 0);
+        } else {
+            p.PrintKeyString("pLayeredApis", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pLayeredApis", obj.layeredApiCount);
         for (uint32_t i = 0; i < obj.layeredApiCount; i++) {
@@ -8165,7 +8177,11 @@ void DumpVkPhysicalDeviceVulkan14Properties(Printer& p, std::string name, const 
     DumpVkPipelineRobustnessImageBehavior(p, "defaultRobustnessImages", obj.defaultRobustnessImages);
     p.PrintKeyValue("copySrcLayoutCount", obj.copySrcLayoutCount);
     if (obj.copySrcLayoutCount == 0 || obj.pCopySrcLayouts == nullptr) {
-        p.PrintKeyString("pCopySrcLayouts", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pCopySrcLayouts", 0);
+        } else {
+            p.PrintKeyString("pCopySrcLayouts", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pCopySrcLayouts", obj.copySrcLayoutCount);
         for (uint32_t i = 0; i < obj.copySrcLayoutCount; i++) {
@@ -8174,7 +8190,11 @@ void DumpVkPhysicalDeviceVulkan14Properties(Printer& p, std::string name, const 
     }
     p.PrintKeyValue("copyDstLayoutCount", obj.copyDstLayoutCount);
     if (obj.copyDstLayoutCount == 0 || obj.pCopyDstLayouts == nullptr) {
-        p.PrintKeyString("pCopyDstLayouts", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pCopyDstLayouts", 0);
+        } else {
+            p.PrintKeyString("pCopyDstLayouts", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pCopyDstLayouts", obj.copyDstLayoutCount);
         for (uint32_t i = 0; i < obj.copyDstLayoutCount; i++) {
@@ -8323,7 +8343,11 @@ void DumpVkSurfacePresentModeCompatibilityKHR(Printer& p, std::string name, cons
     p.SetMinKeyWidth(16);
     p.PrintKeyValue("presentModeCount", obj.presentModeCount);
     if (obj.presentModeCount == 0 || obj.pPresentModes == nullptr) {
-        p.PrintKeyString("pPresentModes", "NULL");
+        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {
+            ArrayWrapper arr(p, "pPresentModes", 0);
+        } else {
+            p.PrintKeyString("pPresentModes", "NULL");
+        }
     } else {
         ArrayWrapper arr(p, "pPresentModes", obj.presentModeCount);
         for (uint32_t i = 0; i < obj.presentModeCount; i++) {
