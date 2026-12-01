@@ -562,6 +562,7 @@ struct Demo {
     bool use_break = false;
     bool suppress_popups = false;
     bool force_errors = false;
+    bool force_crash = false;
 };
 
 #ifdef _WIN32
@@ -1168,6 +1169,10 @@ void Demo::init(int argc, char **argv) {
             force_errors = true;
             continue;
         }
+        if (strcmp(argv[i], "--force_crash") == 0) {
+            force_crash = true;
+            continue;
+        }
         if (strcmp(argv[i], "--protected_output") == 0) {
             protected_output = true;
             continue;
@@ -1240,6 +1245,7 @@ void Demo::init(int argc, char **argv) {
               << "\t[--present_mode <present mode enum>]\n"
               << "\t[--width <width>] [--height <height>]\n"
               << "\t[--force_errors]\n"
+              << "\t[--force_crash]\n"
               << "\t[--protected_output]\n"
               << "\t[--wsi <" << wsi_platforms << ">]\n"
               << "\t<present_mode_enum>\n"
@@ -1596,6 +1602,22 @@ void Demo::init_vk() {
                 "vkEnumerateInstanceLayerProperties failed to find required validation layer.\n\n"
                 "Please look at the Getting Started guide for additional information.\n",
                 "vkCreateInstance Failure");
+        }
+    }
+
+    /* Look for the crash diagnostic layer when --force_crash is requested. This
+     * mirrors the validation layer handling above and allows vkcubepp to verify
+     * the crash diagnostic layer is set up by triggering a deliberate crash. */
+    std::vector<char const *> instance_crash_layers = {"VK_LAYER_KHRONOS_crash_diagnostic"};
+    if (force_crash) {
+        auto layers = vk::enumerateInstanceLayerProperties();
+        VERIFY(layers.result == vk::Result::eSuccess);
+
+        auto crash_found = check_layers(instance_crash_layers, layers.value);
+        if (crash_found) {
+            enabled_layers.push_back("VK_LAYER_KHRONOS_crash_diagnostic");
+        } else {
+            fprintf(stderr, "vkcubepp: --force_crash requested but VK_LAYER_KHRONOS_crash_diagnostic was not found\n");
         }
     }
 
@@ -2498,6 +2520,17 @@ void Demo::prepare_depth() {
     }
     result = device.createImageView(&view, nullptr, &depth.view);
     VERIFY(result == vk::Result::eSuccess);
+
+    if (force_crash) {
+        /* With the crash diagnostic layer enabled, deliberately dereference a
+         * NULL pointer so the layer can dump the call stack and verify the
+         * crash diagnostic setup is working. This mirrors --force_errors for
+         * the validation layer. */
+        fprintf(stderr, "vkcubepp: --force_crash requested, triggering a deliberate crash\n");
+        fflush(stderr);
+        volatile int *crash_ptr = (volatile int *)0;
+        *crash_ptr = 0xdead;
+    }
 }
 
 void Demo::prepare_descriptor_layout() {
