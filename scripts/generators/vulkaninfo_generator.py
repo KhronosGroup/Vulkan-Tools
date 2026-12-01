@@ -870,8 +870,13 @@ std::vector<std::unique_ptr<AppVideoProfile>> enumerate_supported_video_profiles
                     out.append(f'        for (uint32_t i = 0; i < {v.fixedSizeArray[0]}; i++) {{ p.PrintElement(obj.{v.name}[i]); }}\n')
                     out.append('    }\n')
                 else:  # dynamic array length based on other member
+                    # The JSON outputs need an array, so an empty array is written instead of "NULL"
                     out.append(f'    if (obj.{v.length} == 0 || obj.{v.name} == nullptr) {{\n')
-                    out.append(f'        p.PrintKeyString("{v.name}", "NULL");\n')
+                    out.append('        if (p.Type() == OutputType::json || p.Type() == OutputType::vkconfig_output) {\n')
+                    out.append(f'            ArrayWrapper arr(p, "{v.name}", 0);\n')
+                    out.append('        } else {\n')
+                    out.append(f'            p.PrintKeyString("{v.name}", "NULL");\n')
+                    out.append('        }\n')
                     out.append('    } else {\n')
                     out.append(f'        ArrayWrapper arr(p,"{v.name}", obj.{v.length});\n')
                     out.append(f'        for (uint32_t i = 0; i < obj.{v.length}; i++) {{\n')
