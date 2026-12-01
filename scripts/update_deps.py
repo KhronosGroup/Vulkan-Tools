@@ -548,10 +548,11 @@ class GoodRepo(object):
         system = platform.system().lower()
         arch = self._args.arch
 
-        if system in self.url_format_map:
-            system = self.url_format_map[system]
-        if arch in self.url_format_map:
-            arch = self.url_format_map[arch]
+        if self.url_format_map:
+            if system in self.url_format_map:
+                system = self.url_format_map[system]
+            if arch in self.url_format_map:
+                arch = self.url_format_map[arch]
 
         return self.url.format(release=self.release, system=system, arch=arch)
 
