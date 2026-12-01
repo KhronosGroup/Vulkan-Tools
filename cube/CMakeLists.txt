@@ -33,7 +33,7 @@ if(APPLE)
         # MoltenVK JSON File
         execute_process(COMMAND mkdir -p ${PROJECT_BINARY_DIR}/staging-json)
         execute_process(COMMAND sed -e "/\"library_path\":/s$:[[:space:]]*\"[[:space:]]*[\\.\\/]*$: \"..\\/..\\/..\\/Frameworks\\/$"
-                                ${MOLTENVK_DIR}/MoltenVK/icd/MoltenVK_icd.json
+                                ${MOLTENVK_DIR}/MoltenVK/MoltenVK/dylib/macOS/MoltenVK_icd.json
                         OUTPUT_FILE ${PROJECT_BINARY_DIR}/staging-json/MoltenVK_icd.json)
 
         # ~~~
@@ -46,9 +46,9 @@ if(APPLE)
         add_custom_target(MoltenVK_icd-staging-json ALL
             COMMAND mkdir -p ${PROJECT_BINARY_DIR}/staging-json
             COMMAND sed -e "/\"library_path\":/s$:[[:space:]]*\"[[:space:]]*[\\.\\/]*$: \"..\\/..\\/..\\/Frameworks\\/$"
-                    ${MOLTENVK_DIR}/MoltenVK/icd/MoltenVK_icd.json > ${PROJECT_BINARY_DIR}/staging-json/MoltenVK_icd.json
+                    ${MOLTENVK_DIR}/MoltenVK/MoltenVK/dylib/macOS/MoltenVK_icd.json > ${PROJECT_BINARY_DIR}/staging-json/MoltenVK_icd.json
             VERBATIM
-            DEPENDS "${MOLTENVK_DIR}/MoltenVK/icd/MoltenVK_icd.json"
+            DEPENDS "${MOLTENVK_DIR}/MoltenVK/MoltenVK/dylib/macOS/MoltenVK_icd.json"
         )
         set_source_files_properties(${PROJECT_BINARY_DIR}/staging-json/MoltenVK_icd.json PROPERTIES GENERATED TRUE)
     endif()
