@@ -206,10 +206,6 @@ jobs:
               with:
                 key: macos
 
-            # NOTE: Add ccache this way instead of with CMAKE_<LANG>_COMPILER_LAUNCHER since MoltenVK doesn't use CMake.
-            - name: Add ccache to PATH
-              run: echo "/usr/lib/ccache:/usr/local/opt/ccache/libexec" >> $GITHUB_PATH
-
             # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
             - name: Cache external dependencies
               id: cache-deps
