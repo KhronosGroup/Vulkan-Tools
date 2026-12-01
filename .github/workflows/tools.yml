@@ -64,9 +64,6 @@ jobs:
               uses: hendrikmuhs/ccache-action@v1.2
               with:
                 key: ${{ runner.os }}-${{ matrix.config }}-${{ matrix.cc }}
-            # This is to combat a bug when using 6.6 linux kernels with thread/address sanitizer
-            # https://github.com/google/sanitizers/issues/1716
-            - run: sudo sysctl vm.mmap_rnd_bits=28
             - name: Configure
               run: |
                 cmake -S. -B build -G "Ninja" \
