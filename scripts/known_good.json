@@ -21,6 +21,17 @@
             ]
         },
         {
+            "name": "KosmicKrisp",
+            "url": "https://github.com/LunarG/KosmicKrisp/releases/download/{release}/KosmicKrisp-macos-arm64.tar.gz",
+            "sub_dir": "KosmicKrisp",
+            "build_dir": "KosmicKrisp/download",
+            "install_dir": "KosmicKrisp/install",
+            "release": "v1.4.368.0",
+            "build_platforms": [
+                "darwin"
+            ]
+        },
+        {
             "name": "googletest",
             "url": "https://github.com/google/googletest.git",
             "sub_dir": "googletest",
@@ -69,6 +80,7 @@
         "Vulkan-Headers": "VULKAN_HEADERS_INSTALL_DIR",
         "MoltenVK": "MOLTENVK_REPO_ROOT",
         "googletest": "GOOGLETEST_INSTALL_DIR",
-        "Vulkan-Loader": "VULKAN_LOADER_INSTALL_DIR"
+        "Vulkan-Loader": "VULKAN_LOADER_INSTALL_DIR",
+        "KosmicKrisp": "KOSMICKRISP_INSTALL_DIR"
     }
 }
