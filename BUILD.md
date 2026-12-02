@@ -168,6 +168,54 @@ NOTE: Windows developers don't have to develop in Visual Studio. Visual Studio j
 
 NOTE: MacOS developers don't have to develop in Xcode. Xcode just helps streamlining the needed C++ toolchain requirements (compilers, linker, etc). Similar to Visual Studio on Windows.
 
+### Bundled Vulkan drivers
+
+The macOS cube bundles include prebuilt MoltenVK for both `arm64` and `x86_64`.
+Apple Silicon and universal builds also include KosmicKrisp; Intel-only builds
+exclude it. MoltenVK is included on Apple Silicon for systems without the Metal 4
+support required by KosmicKrisp. Target architectures are selected by
+`CMAKE_OSX_ARCHITECTURES`, or the target system architecture when it is unset.
+
+To download both prebuilt drivers and include them in both universal cube app
+bundles, configure and build with:
+
+```sh
+cmake -S . -B build -D UPDATE_DEPS=ON -D CMAKE_BUILD_TYPE=Release \
+    -D 'CMAKE_OSX_ARCHITECTURES=arm64;x86_64'
+cmake --build build --config Release --parallel
+```
+
+The driver release versions are pinned in `scripts/known_good.json`. Neither
+MoltenVK nor KosmicKrisp is cloned or compiled; the dependency helper downloads
+and extracts their release archives. Other dependencies, including Vulkan-Headers
+and Vulkan-Loader, retain their normal source-build behavior. Both drivers are
+fetched on macOS so universal builds work on either Intel or Apple Silicon hosts.
+
+To use a locally installed KosmicKrisp instead, source the Vulkan SDK's environment
+script before configuring:
+
+```sh
+source /path/to/VulkanSDK/version/setup-env.sh
+```
+
+The script sets `VULKAN_SDK` to the SDK's `macOS` directory. CMake uses
+`$VULKAN_SDK/lib/libvulkan_kosmickrisp.dylib` and the ICD manifest under
+`$VULKAN_SDK/share/vulkan/icd.d/`.
+
+When `VULKAN_SDK` is unset, pass `-D KOSMICKRISP_PATH=/path/to/SDK/macOS/lib`.
+This path must be the SDK library directory; its adjacent `../share/vulkan/icd.d/`
+directory must contain `libkosmickrisp_icd.json`. A nonempty `VULKAN_SDK` takes
+precedence over `KOSMICKRISP_PATH`. If neither is set, CMake uses the binary
+installed by the dependency helper through `KOSMICKRISP_INSTALL_DIR`. Use a fresh
+build directory with `VULKAN_SDK` unset to package the downloaded release instead
+of an existing SDK copy.
+
+Bundled-driver builds use `MOLTENVK_REPO_ROOT` pointing to the directory where the published
+MoltenVK archive was extracted. `UPDATE_DEPS=ON` downloads and extracts the pinned
+MoltenVK binary release and sets this path through the dependency helper. Existing
+locally built MoltenVK repositories remain supported.
+Set `APPLE_USE_SYSTEM_ICD=ON` to omit bundled drivers and use loader discovery.
+
 ### Xcode Generator
 
 To create and open an Xcode project:
