@@ -65,8 +65,7 @@ jobs:
               with:
                 key: ${{ runner.os }}-${{ matrix.config }}-${{ matrix.cc }}
 
-            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL), plus Loader/Profiles
-            # which scripts/tests.py builds itself so they have no install dir to skip on.
+            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
             - name: Cache external dependencies
               id: cache-deps
               uses: actions/cache/restore@v6
@@ -143,8 +142,7 @@ jobs:
               with:
                 arch: ${{ matrix.arch }}
 
-            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL), plus Loader/Profiles
-            # which scripts/tests.py builds itself so they have no install dir to skip on.
+            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
             - name: Cache external dependencies
               id: cache-deps
               uses: actions/cache/restore@v6
@@ -212,8 +210,7 @@ jobs:
             - name: Add ccache to PATH
               run: echo "/usr/lib/ccache:/usr/local/opt/ccache/libexec" >> $GITHUB_PATH
 
-            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL), plus Loader/Profiles
-            # which scripts/tests.py builds itself so they have no install dir to skip on.
+            # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
             - name: Cache external dependencies
               id: cache-deps
               uses: actions/cache/restore@v6
@@ -303,10 +300,21 @@ jobs:
             with:
               key: mingw-ccache
           - uses: lukka/get-cmake@latest
+          # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
+          - name: Cache external dependencies
+            id: cache-deps
+            uses: actions/cache/restore@v6
+            with:
+              path: |
+                ${{ github.workspace }}/external/Vulkan-Headers/build/install
+                ${{ github.workspace }}/external/googletest/build/install
+                ${{ github.workspace }}/external/Vulkan-Loader/build/install
+              key: mingw-dependencies-${{ hashfiles('scripts/known_good.json') }}
+
           - name: GCC Version
             run: gcc --version # If this fails MINGW is not setup correctly
           - name: Configure
-            run: cmake -S. -B build -D UPDATE_DEPS=ON -D CMAKE_BUILD_TYPE=Release
+            run: cmake -S. -B build -D UPDATE_DEPS=ON -D CMAKE_BUILD_TYPE=Release -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON
             env:
               LDFLAGS: -fuse-ld=lld # MINGW linking is very slow. Use llvm linker instead.
               CMAKE_C_COMPILER_LAUNCHER: ccache
@@ -338,8 +346,7 @@ jobs:
         - run: pip install pyparsing
         - run: sudo apt-get -qq update && sudo apt install --yes libwayland-dev xorg-dev wayland-protocols
 
-        # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL), plus Loader/Profiles
-        # which scripts/tests.py builds itself so they have no install dir to skip on.
+        # Only install dirs are cached for update_deps.py (skipped via UPDATE_DEPS_SKIP_EXISTING_INSTALL)
         - name: Cache external dependencies
           id: cache-deps
           uses: actions/cache/restore@v6
