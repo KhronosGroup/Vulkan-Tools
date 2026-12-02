@@ -314,6 +314,17 @@ jobs:
               CMAKE_GENERATOR: Ninja
           - run: cmake --build build
           - run: cmake --install build --prefix build/install
+          # Only main saves caches. PR caches can't be restored by other PRs, and they fill the 10 GB repo quota
+          # which evicts the caches saved from main.
+          - name: Save external dependencies
+            if: github.ref == 'refs/heads/main' && steps.cache-deps.outputs.cache-hit != 'true'
+            uses: actions/cache/save@v6
+            with:
+              path: |
+                ${{ github.workspace }}/external/Vulkan-Headers/build/install
+                ${{ github.workspace }}/external/googletest/build/install
+                ${{ github.workspace }}/external/Vulkan-Loader/build/install
+              key: mingw-dependencies-${{ hashfiles('scripts/known_good.json') }}
 
     tools_codegen:
       needs: codegen
