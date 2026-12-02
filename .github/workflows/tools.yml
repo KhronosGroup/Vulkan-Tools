@@ -85,7 +85,8 @@ jobs:
                 -D INSTALL_ICD=ON \
                 -D BUILD_TESTS=ON \
                 -D ENABLE_ADDRESS_SANITIZER=ON \
-                -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON
+                -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON \
+                -D UPDATE_DEPS_DIR=${{ github.workspace }}/external
               env:
                 CC: ${{matrix.cc}}
                 CXX: ${{matrix.cxx}}
@@ -228,6 +229,7 @@ jobs:
                 -D BUILD_TESTS=ON \
                 -D ENABLE_ADDRESS_SANITIZER=ON \
                 -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON \
+                -D UPDATE_DEPS_DIR=${{ github.workspace }}/external \
                 -D BUILD_WERROR=OFF # Disable warnings as unavoidable deprecation notice causes CI to fail
 
             - run: cmake --build build
@@ -310,7 +312,8 @@ jobs:
           - name: GCC Version
             run: gcc --version # If this fails MINGW is not setup correctly
           - name: Configure
-            run: cmake -S. -B build -D UPDATE_DEPS=ON -D CMAKE_BUILD_TYPE=Release -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON
+            run: cmake -S. -B build -D UPDATE_DEPS=ON -D CMAKE_BUILD_TYPE=Release -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON -D UPDATE_DEPS_DIR=${{ github.workspace }}/external
+
             env:
               LDFLAGS: -fuse-ld=lld # MINGW linking is very slow. Use llvm linker instead.
               CMAKE_C_COMPILER_LAUNCHER: ccache
@@ -357,7 +360,8 @@ jobs:
             cmake -S . -B build \
             -D UPDATE_DEPS=ON \
             -D TOOLS_CODEGEN=ON \
-            -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON
+            -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON \
+            -D UPDATE_DEPS_DIR=${{ github.workspace }}/external
         - run: cmake --build build --target tools_codegen
         - run: git diff --exit-code
 
