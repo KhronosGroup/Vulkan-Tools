@@ -4416,19 +4416,32 @@ static VKAPI_ATTR VkResult VKAPI_CALL GetDynamicRenderingTilePropertiesQCOM(VkDe
     // Not a CREATE or DESTROY function
     return VK_SUCCESS;
 }
-static VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice,
-                                                                                     uint32_t* pPropertyCount,
-                                                                                     VkCooperativeVectorPropertiesNV* pProperties) {
+static VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceCooperativeVectorPropertiesEXT(
+    VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties) {
+    // Not a CREATE or DESTROY function
+    return VK_SUCCESS;
+}
+static VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceCooperativeVectorPropertiesNV(
+    VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties) {
+    // Not a CREATE or DESTROY function
+    return VK_SUCCESS;
+}
+static VKAPI_ATTR VkResult VKAPI_CALL ConvertCooperativeVectorMatrixEXT(VkDevice device,
+                                                                        const VkConvertCooperativeVectorMatrixInfoEXT* pInfo) {
     // Not a CREATE or DESTROY function
     return VK_SUCCESS;
 }
 static VKAPI_ATTR VkResult VKAPI_CALL ConvertCooperativeVectorMatrixNV(VkDevice device,
-                                                                       const VkConvertCooperativeVectorMatrixInfoNV* pInfo) {
+                                                                       const VkConvertCooperativeVectorMatrixInfoEXT* pInfo) {
     // Not a CREATE or DESTROY function
     return VK_SUCCESS;
 }
+static VKAPI_ATTR void VKAPI_CALL CmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                                       const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    // Not a CREATE or DESTROY function
+}
 static VKAPI_ATTR void VKAPI_CALL CmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                                      const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                                      const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     // Not a CREATE or DESTROY function
 }
 static VKAPI_ATTR VkResult VKAPI_CALL SetLatencySleepModeNV(VkDevice device, VkSwapchainKHR swapchain,
