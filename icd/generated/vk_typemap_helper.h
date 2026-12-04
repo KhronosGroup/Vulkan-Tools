@@ -4177,32 +4177,6 @@ struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KH
     typedef VkPhysicalDeviceShaderBfloat16FeaturesKHR Type;
 };
 
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-// Map type VkPhysicalDevicePortabilitySubsetFeaturesKHR to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR
-template <>
-struct LvlTypeMap<VkPhysicalDevicePortabilitySubsetFeaturesKHR> {
-    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-};
-
-template <>
-struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR> {
-    typedef VkPhysicalDevicePortabilitySubsetFeaturesKHR Type;
-};
-
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-// Map type VkPhysicalDevicePortabilitySubsetPropertiesKHR to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR
-template <>
-struct LvlTypeMap<VkPhysicalDevicePortabilitySubsetPropertiesKHR> {
-    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-};
-
-template <>
-struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR> {
-    typedef VkPhysicalDevicePortabilitySubsetPropertiesKHR Type;
-};
-
-#endif  // VK_ENABLE_BETA_EXTENSIONS
 // Map type VkPhysicalDeviceShaderClockFeaturesKHR to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR
 template <>
 struct LvlTypeMap<VkPhysicalDeviceShaderClockFeaturesKHR> {
@@ -11906,15 +11880,15 @@ struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REOR
     typedef VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV Type;
 };
 
-// Map type VkPhysicalDeviceCooperativeVectorPropertiesNV to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV
+// Map type VkPhysicalDeviceCooperativeVectorPropertiesEXT to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT
 template <>
-struct LvlTypeMap<VkPhysicalDeviceCooperativeVectorPropertiesNV> {
-    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+struct LvlTypeMap<VkPhysicalDeviceCooperativeVectorPropertiesEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
 };
 
 template <>
-struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV> {
-    typedef VkPhysicalDeviceCooperativeVectorPropertiesNV Type;
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT> {
+    typedef VkPhysicalDeviceCooperativeVectorPropertiesEXT Type;
 };
 
 // Map type VkPhysicalDeviceCooperativeVectorFeaturesNV to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV
@@ -11928,26 +11902,26 @@ struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES
     typedef VkPhysicalDeviceCooperativeVectorFeaturesNV Type;
 };
 
-// Map type VkCooperativeVectorPropertiesNV to id VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV
+// Map type VkCooperativeVectorPropertiesEXT to id VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT
 template <>
-struct LvlTypeMap<VkCooperativeVectorPropertiesNV> {
-    static const VkStructureType kSType = VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+struct LvlTypeMap<VkCooperativeVectorPropertiesEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
 };
 
 template <>
-struct LvlSTypeMap<VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV> {
-    typedef VkCooperativeVectorPropertiesNV Type;
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT> {
+    typedef VkCooperativeVectorPropertiesEXT Type;
 };
 
-// Map type VkConvertCooperativeVectorMatrixInfoNV to id VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV
+// Map type VkConvertCooperativeVectorMatrixInfoEXT to id VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT
 template <>
-struct LvlTypeMap<VkConvertCooperativeVectorMatrixInfoNV> {
-    static const VkStructureType kSType = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+struct LvlTypeMap<VkConvertCooperativeVectorMatrixInfoEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 };
 
 template <>
-struct LvlSTypeMap<VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV> {
-    typedef VkConvertCooperativeVectorMatrixInfoNV Type;
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT> {
+    typedef VkConvertCooperativeVectorMatrixInfoEXT Type;
 };
 
 // Map type VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV to id
@@ -14036,6 +14010,18 @@ struct LvlSTypeMap<VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTI
     typedef VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM Type;
 };
 
+// Map type VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT
+template <>
+struct LvlTypeMap<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT> {
+    typedef VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT Type;
+};
+
 // Map type VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT to id
 // VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT
 template <>
@@ -14092,6 +14078,29 @@ struct LvlTypeMap<VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV> {
 template <>
 struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV> {
     typedef VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV Type;
+};
+
+// Map type VkPhysicalDeviceCooperativeVectorFeaturesEXT to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT
+template <>
+struct LvlTypeMap<VkPhysicalDeviceCooperativeVectorFeaturesEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT> {
+    typedef VkPhysicalDeviceCooperativeVectorFeaturesEXT Type;
+};
+
+// Map type VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT
+template <>
+struct LvlTypeMap<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT> {
+    typedef VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT Type;
 };
 
 // Map type VkPhysicalDevicePrivateDataBaseHandleFeaturesNV to id
@@ -14153,6 +14162,28 @@ struct LvlTypeMap<VkBufferDeviceAddressAlignmentAllocateInfoVALVE> {
 template <>
 struct LvlSTypeMap<VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE> {
     typedef VkBufferDeviceAddressAlignmentAllocateInfoVALVE Type;
+};
+
+// Map type VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV to id VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV
+template <>
+struct LvlTypeMap<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV> {
+    typedef VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV Type;
+};
+
+// Map type VkYcbcrImageMipmapsImageFormatPropertiesNV to id VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV
+template <>
+struct LvlTypeMap<VkYcbcrImageMipmapsImageFormatPropertiesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV> {
+    typedef VkYcbcrImageMipmapsImageFormatPropertiesNV Type;
 };
 
 // Map type VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE to id

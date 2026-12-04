@@ -1090,10 +1090,6 @@ std::string VkComponentTypeKHRString(VkComponentTypeKHR value) {
             return "COMPONENT_TYPE_UINT64_KHR";
         case (VK_COMPONENT_TYPE_BFLOAT16_KHR):
             return "COMPONENT_TYPE_BFLOAT16_KHR";
-        case (VK_COMPONENT_TYPE_SINT8_PACKED_NV):
-            return "COMPONENT_TYPE_SINT8_PACKED_NV";
-        case (VK_COMPONENT_TYPE_UINT8_PACKED_NV):
-            return "COMPONENT_TYPE_UINT8_PACKED_NV";
         case (VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT):
             return "COMPONENT_TYPE_FLOAT8_E4M3_EXT";
         case (VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT):
@@ -1108,6 +1104,10 @@ std::string VkComponentTypeKHRString(VkComponentTypeKHR value) {
             return "COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT";
         case (VK_COMPONENT_TYPE_MXINT8_EXT):
             return "COMPONENT_TYPE_MXINT8_EXT";
+        case (VK_COMPONENT_TYPE_SINT8_PACKED_EXT):
+            return "COMPONENT_TYPE_SINT8_PACKED_EXT";
+        case (VK_COMPONENT_TYPE_UINT8_PACKED_EXT):
+            return "COMPONENT_TYPE_UINT8_PACKED_EXT";
         default:
             return std::string("UNKNOWN_VkComponentTypeKHR_value") + std::to_string(value);
     }
@@ -4849,6 +4849,10 @@ void DumpVkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(
     Printer& p, std::string name, const VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT& obj);
 void DumpVkPhysicalDeviceCooperativeMatrixPropertiesKHR(Printer& p, std::string name,
                                                         const VkPhysicalDeviceCooperativeMatrixPropertiesKHR& obj);
+void DumpVkPhysicalDeviceCooperativeVectorFeaturesEXT(Printer& p, std::string name,
+                                                      const VkPhysicalDeviceCooperativeVectorFeaturesEXT& obj);
+void DumpVkPhysicalDeviceCooperativeVectorPropertiesEXT(Printer& p, std::string name,
+                                                        const VkPhysicalDeviceCooperativeVectorPropertiesEXT& obj);
 void DumpVkPhysicalDeviceCopyMemoryIndirectFeaturesKHR(Printer& p, std::string name,
                                                        const VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR& obj);
 void DumpVkPhysicalDeviceCopyMemoryIndirectPropertiesKHR(Printer& p, std::string name,
@@ -4917,6 +4921,8 @@ void DumpVkPhysicalDeviceExtendedFlagsFeaturesKHR(Printer& p, std::string name,
                                                   const VkPhysicalDeviceExtendedFlagsFeaturesKHR& obj);
 void DumpVkPhysicalDeviceExternalMemoryHostPropertiesEXT(Printer& p, std::string name,
                                                          const VkPhysicalDeviceExternalMemoryHostPropertiesEXT& obj);
+void DumpVkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(Printer& p, std::string name,
+                                                                const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& obj);
 void DumpVkPhysicalDeviceFaultFeaturesEXT(Printer& p, std::string name, const VkPhysicalDeviceFaultFeaturesEXT& obj);
 void DumpVkPhysicalDeviceFaultFeaturesKHR(Printer& p, std::string name, const VkPhysicalDeviceFaultFeaturesKHR& obj);
 void DumpVkPhysicalDeviceFaultPropertiesKHR(Printer& p, std::string name, const VkPhysicalDeviceFaultPropertiesKHR& obj);
@@ -5081,14 +5087,6 @@ void DumpVkPhysicalDevicePipelineRobustnessFeatures(Printer& p, std::string name
 void DumpVkPhysicalDevicePipelineRobustnessProperties(Printer& p, std::string name,
                                                       const VkPhysicalDevicePipelineRobustnessProperties& obj);
 void DumpVkPhysicalDevicePointClippingProperties(Printer& p, std::string name, const VkPhysicalDevicePointClippingProperties& obj);
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-void DumpVkPhysicalDevicePortabilitySubsetFeaturesKHR(Printer& p, std::string name,
-                                                      const VkPhysicalDevicePortabilitySubsetFeaturesKHR& obj);
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-void DumpVkPhysicalDevicePortabilitySubsetPropertiesKHR(Printer& p, std::string name,
-                                                        const VkPhysicalDevicePortabilitySubsetPropertiesKHR& obj);
-#endif  // VK_ENABLE_BETA_EXTENSIONS
 void DumpVkPhysicalDevicePresentId2FeaturesKHR(Printer& p, std::string name, const VkPhysicalDevicePresentId2FeaturesKHR& obj);
 void DumpVkPhysicalDevicePresentIdFeaturesKHR(Printer& p, std::string name, const VkPhysicalDevicePresentIdFeaturesKHR& obj);
 void DumpVkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR(Printer& p, std::string name,
@@ -5163,6 +5161,8 @@ void DumpVkPhysicalDeviceShaderDemoteToHelperInvocationFeatures(Printer& p, std:
                                                                 const VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures& obj);
 void DumpVkPhysicalDeviceShaderDrawParametersFeatures(Printer& p, std::string name,
                                                       const VkPhysicalDeviceShaderDrawParametersFeatures& obj);
+void DumpVkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
+    Printer& p, std::string name, const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& obj);
 void DumpVkPhysicalDeviceShaderExpectAssumeFeatures(Printer& p, std::string name,
                                                     const VkPhysicalDeviceShaderExpectAssumeFeatures& obj);
 void DumpVkPhysicalDeviceShaderFloat16Int8Features(Printer& p, std::string name,
@@ -5685,6 +5685,25 @@ void DumpVkPhysicalDeviceCooperativeMatrixPropertiesKHR(Printer& p, std::string 
     ObjectWrapper object{p, name};
     DumpVkShaderStageFlags(p, "cooperativeMatrixSupportedStages", obj.cooperativeMatrixSupportedStages);
 }
+void DumpVkPhysicalDeviceCooperativeVectorFeaturesEXT(Printer& p, std::string name,
+                                                      const VkPhysicalDeviceCooperativeVectorFeaturesEXT& obj) {
+    ObjectWrapper object{p, name};
+    p.SetMinKeyWidth(35);
+    p.PrintKeyBool("cooperativeVector", static_cast<bool>(obj.cooperativeVector));
+    p.PrintKeyBool("cooperativeVectorTraining", static_cast<bool>(obj.cooperativeVectorTraining));
+    p.PrintKeyBool("cooperativeVectorRobustBufferAccess", static_cast<bool>(obj.cooperativeVectorRobustBufferAccess));
+}
+void DumpVkPhysicalDeviceCooperativeVectorPropertiesEXT(Printer& p, std::string name,
+                                                        const VkPhysicalDeviceCooperativeVectorPropertiesEXT& obj) {
+    ObjectWrapper object{p, name};
+    p.SetMinKeyWidth(44);
+    DumpVkShaderStageFlags(p, "cooperativeVectorSupportedStages", obj.cooperativeVectorSupportedStages);
+    p.PrintKeyBool("cooperativeVectorTrainingFloat16Accumulation",
+                   static_cast<bool>(obj.cooperativeVectorTrainingFloat16Accumulation));
+    p.PrintKeyBool("cooperativeVectorTrainingFloat32Accumulation",
+                   static_cast<bool>(obj.cooperativeVectorTrainingFloat32Accumulation));
+    p.PrintKeyValue("maxCooperativeVectorComponents", obj.maxCooperativeVectorComponents);
+}
 void DumpVkPhysicalDeviceCopyMemoryIndirectFeaturesKHR(Printer& p, std::string name,
                                                        const VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR& obj) {
     ObjectWrapper object{p, name};
@@ -6083,6 +6102,12 @@ void DumpVkPhysicalDeviceExternalMemoryHostPropertiesEXT(Printer& p, std::string
     ObjectWrapper object{p, name};
     p.SetMinKeyWidth(31);
     p.PrintKeyValue("minImportedHostPointerAlignment", to_hex_str(p, obj.minImportedHostPointerAlignment));
+}
+void DumpVkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(Printer& p, std::string name,
+                                                                const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& obj) {
+    ObjectWrapper object{p, name};
+    p.SetMinKeyWidth(27);
+    p.PrintKeyBool("externalSemaphoreDrmSyncobj", static_cast<bool>(obj.externalSemaphoreDrmSyncobj));
 }
 void DumpVkPhysicalDeviceFaultFeaturesEXT(Printer& p, std::string name, const VkPhysicalDeviceFaultFeaturesEXT& obj) {
     ObjectWrapper object{p, name};
@@ -7057,36 +7082,6 @@ void DumpVkPhysicalDevicePointClippingProperties(Printer& p, std::string name, c
     ObjectWrapper object{p, name};
     DumpVkPointClippingBehavior(p, "pointClippingBehavior", obj.pointClippingBehavior);
 }
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-void DumpVkPhysicalDevicePortabilitySubsetFeaturesKHR(Printer& p, std::string name,
-                                                      const VkPhysicalDevicePortabilitySubsetFeaturesKHR& obj) {
-    ObjectWrapper object{p, name};
-    p.SetMinKeyWidth(38);
-    p.PrintKeyBool("constantAlphaColorBlendFactors", static_cast<bool>(obj.constantAlphaColorBlendFactors));
-    p.PrintKeyBool("events", static_cast<bool>(obj.events));
-    p.PrintKeyBool("imageViewFormatReinterpretation", static_cast<bool>(obj.imageViewFormatReinterpretation));
-    p.PrintKeyBool("imageViewFormatSwizzle", static_cast<bool>(obj.imageViewFormatSwizzle));
-    p.PrintKeyBool("imageView2DOn3DImage", static_cast<bool>(obj.imageView2DOn3DImage));
-    p.PrintKeyBool("multisampleArrayImage", static_cast<bool>(obj.multisampleArrayImage));
-    p.PrintKeyBool("mutableComparisonSamplers", static_cast<bool>(obj.mutableComparisonSamplers));
-    p.PrintKeyBool("pointPolygons", static_cast<bool>(obj.pointPolygons));
-    p.PrintKeyBool("samplerMipLodBias", static_cast<bool>(obj.samplerMipLodBias));
-    p.PrintKeyBool("separateStencilMaskRef", static_cast<bool>(obj.separateStencilMaskRef));
-    p.PrintKeyBool("shaderSampleRateInterpolationFunctions", static_cast<bool>(obj.shaderSampleRateInterpolationFunctions));
-    p.PrintKeyBool("tessellationIsolines", static_cast<bool>(obj.tessellationIsolines));
-    p.PrintKeyBool("tessellationPointMode", static_cast<bool>(obj.tessellationPointMode));
-    p.PrintKeyBool("triangleFans", static_cast<bool>(obj.triangleFans));
-    p.PrintKeyBool("vertexAttributeAccessBeyondStride", static_cast<bool>(obj.vertexAttributeAccessBeyondStride));
-}
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-void DumpVkPhysicalDevicePortabilitySubsetPropertiesKHR(Printer& p, std::string name,
-                                                        const VkPhysicalDevicePortabilitySubsetPropertiesKHR& obj) {
-    ObjectWrapper object{p, name};
-    p.SetMinKeyWidth(36);
-    p.PrintKeyValue("minVertexInputBindingStrideAlignment", obj.minVertexInputBindingStrideAlignment);
-}
-#endif  // VK_ENABLE_BETA_EXTENSIONS
 void DumpVkPhysicalDevicePresentId2FeaturesKHR(Printer& p, std::string name, const VkPhysicalDevicePresentId2FeaturesKHR& obj) {
     ObjectWrapper object{p, name};
     p.SetMinKeyWidth(10);
@@ -7394,6 +7389,12 @@ void DumpVkPhysicalDeviceShaderDrawParametersFeatures(Printer& p, std::string na
     ObjectWrapper object{p, name};
     p.SetMinKeyWidth(20);
     p.PrintKeyBool("shaderDrawParameters", static_cast<bool>(obj.shaderDrawParameters));
+}
+void DumpVkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
+    Printer& p, std::string name, const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& obj) {
+    ObjectWrapper object{p, name};
+    p.SetMinKeyWidth(31);
+    p.PrintKeyBool("shaderEarlyAndLateFragmentTests", static_cast<bool>(obj.shaderEarlyAndLateFragmentTests));
 }
 void DumpVkPhysicalDeviceShaderExpectAssumeFeatures(Printer& p, std::string name,
                                                     const VkPhysicalDeviceShaderExpectAssumeFeatures& obj) {
@@ -8623,6 +8624,7 @@ struct phys_device_props2_chain {
     VkPhysicalDeviceComputeShaderDerivativesPropertiesKHR PhysicalDeviceComputeShaderDerivativesPropertiesKHR{};
     VkPhysicalDeviceConservativeRasterizationPropertiesEXT PhysicalDeviceConservativeRasterizationPropertiesEXT{};
     VkPhysicalDeviceCooperativeMatrixPropertiesKHR PhysicalDeviceCooperativeMatrixPropertiesKHR{};
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT PhysicalDeviceCooperativeVectorPropertiesEXT{};
     VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR PhysicalDeviceCopyMemoryIndirectPropertiesKHR{};
     VkPhysicalDeviceCustomBorderColorPropertiesEXT PhysicalDeviceCustomBorderColorPropertiesEXT{};
     VkPhysicalDeviceDepthStencilResolveProperties PhysicalDeviceDepthStencilResolveProperties{};
@@ -8675,9 +8677,6 @@ struct phys_device_props2_chain {
     VkPhysicalDevicePipelineBinaryPropertiesKHR PhysicalDevicePipelineBinaryPropertiesKHR{};
     VkPhysicalDevicePipelineRobustnessProperties PhysicalDevicePipelineRobustnessProperties{};
     VkPhysicalDevicePointClippingProperties PhysicalDevicePointClippingProperties{};
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-    VkPhysicalDevicePortabilitySubsetPropertiesKHR PhysicalDevicePortabilitySubsetPropertiesKHR{};
-#endif  // VK_ENABLE_BETA_EXTENSIONS
     VkPhysicalDeviceProtectedMemoryProperties PhysicalDeviceProtectedMemoryProperties{};
     VkPhysicalDeviceProvokingVertexPropertiesEXT PhysicalDeviceProvokingVertexPropertiesEXT{};
     VkPhysicalDevicePushDescriptorProperties PhysicalDevicePushDescriptorProperties{};
@@ -8716,6 +8715,7 @@ struct phys_device_props2_chain {
         PhysicalDeviceConservativeRasterizationPropertiesEXT.sType =
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT;
         PhysicalDeviceCooperativeMatrixPropertiesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR;
+        PhysicalDeviceCooperativeVectorPropertiesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
         PhysicalDeviceCopyMemoryIndirectPropertiesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR;
         PhysicalDeviceCustomBorderColorPropertiesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT;
         PhysicalDeviceDepthStencilResolveProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES;
@@ -8777,9 +8777,6 @@ struct phys_device_props2_chain {
         PhysicalDevicePipelineBinaryPropertiesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR;
         PhysicalDevicePipelineRobustnessProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES;
         PhysicalDevicePointClippingProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        PhysicalDevicePortabilitySubsetPropertiesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         PhysicalDeviceProtectedMemoryProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES;
         PhysicalDeviceProvokingVertexPropertiesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT;
         PhysicalDevicePushDescriptorProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES;
@@ -8822,6 +8819,9 @@ struct phys_device_props2_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceConservativeRasterizationPropertiesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCooperativeMatrixPropertiesKHR));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME) ||
+            gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME))
+            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCooperativeVectorPropertiesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_COPY_MEMORY_INDIRECT_EXTENSION_NAME) ||
             gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_COPY_MEMORY_INDIRECT_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCopyMemoryIndirectPropertiesKHR));
@@ -8941,10 +8941,6 @@ struct phys_device_props2_chain {
         if ((gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_MAINTENANCE_2_EXTENSION_NAME)) &&
             (gpu.api_version < VK_API_VERSION_1_1 || show_promoted_structs))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDevicePointClippingProperties));
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME))
-            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDevicePortabilitySubsetPropertiesKHR));
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         if (gpu.api_version == VK_API_VERSION_1_1 || show_promoted_structs)
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceProtectedMemoryProperties));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_PROVOKING_VERTEX_EXTENSION_NAME))
@@ -9058,6 +9054,21 @@ void chain_iterator_phys_device_props2(Printer& p, AppInstance& inst, AppGpu& gp
                 (const VkPhysicalDeviceCooperativeMatrixPropertiesKHR*)structure;
             const char* name = "VkPhysicalDeviceCooperativeMatrixPropertiesKHR";
             DumpVkPhysicalDeviceCooperativeMatrixPropertiesKHR(p, name, *props);
+            p.AddNewline();
+        }
+        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT) {
+            const VkPhysicalDeviceCooperativeVectorPropertiesEXT* props =
+                (const VkPhysicalDeviceCooperativeVectorPropertiesEXT*)structure;
+            const char* name = gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME)
+                                   ? "VkPhysicalDeviceCooperativeVectorPropertiesEXT"
+                                   : ("VkPhysicalDeviceCooperativeVectorPropertiesNV");
+            DumpVkPhysicalDeviceCooperativeVectorPropertiesEXT(p, name, *props);
+            if (show_promoted_structs && strcmp(name, "VkPhysicalDeviceCooperativeVectorPropertiesNV") != 0 &&
+                gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME)) {
+                p.AddNewline();
+                p.SetSubHeader();
+                DumpVkPhysicalDeviceCooperativeVectorPropertiesEXT(p, "VkPhysicalDeviceCooperativeVectorPropertiesNV", *props);
+            }
             p.AddNewline();
         }
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR) {
@@ -9523,16 +9534,6 @@ void chain_iterator_phys_device_props2(Printer& p, AppInstance& inst, AppGpu& gp
             }
             p.AddNewline();
         }
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR &&
-            p.Type() != OutputType::json) {
-            const VkPhysicalDevicePortabilitySubsetPropertiesKHR* props =
-                (const VkPhysicalDevicePortabilitySubsetPropertiesKHR*)structure;
-            const char* name = "VkPhysicalDevicePortabilitySubsetPropertiesKHR";
-            DumpVkPhysicalDevicePortabilitySubsetPropertiesKHR(p, name, *props);
-            p.AddNewline();
-        }
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES) {
             const VkPhysicalDeviceProtectedMemoryProperties* props = (const VkPhysicalDeviceProtectedMemoryProperties*)structure;
             const char* name = "VkPhysicalDeviceProtectedMemoryProperties";
@@ -9845,6 +9846,7 @@ struct phys_device_features2_chain {
     VkPhysicalDeviceConditionalRenderingFeaturesEXT PhysicalDeviceConditionalRenderingFeaturesEXT{};
     VkPhysicalDeviceCooperativeMatrixFeaturesKHR PhysicalDeviceCooperativeMatrixFeaturesKHR{};
     VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT{};
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT PhysicalDeviceCooperativeVectorFeaturesEXT{};
     VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR PhysicalDeviceCopyMemoryIndirectFeaturesKHR{};
     VkPhysicalDeviceCustomBorderColorFeaturesEXT PhysicalDeviceCustomBorderColorFeaturesEXT{};
     VkPhysicalDeviceCustomResolveFeaturesEXT PhysicalDeviceCustomResolveFeaturesEXT{};
@@ -9866,6 +9868,7 @@ struct phys_device_features2_chain {
     VkPhysicalDeviceExtendedDynamicState3FeaturesEXT PhysicalDeviceExtendedDynamicState3FeaturesEXT{};
     VkPhysicalDeviceExtendedDynamicStateFeaturesEXT PhysicalDeviceExtendedDynamicStateFeaturesEXT{};
     VkPhysicalDeviceExtendedFlagsFeaturesKHR PhysicalDeviceExtendedFlagsFeaturesKHR{};
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT{};
     VkPhysicalDeviceFaultFeaturesEXT PhysicalDeviceFaultFeaturesEXT{};
     VkPhysicalDeviceFaultFeaturesKHR PhysicalDeviceFaultFeaturesKHR{};
     VkPhysicalDeviceFragmentDensityMap2FeaturesEXT PhysicalDeviceFragmentDensityMap2FeaturesEXT{};
@@ -9924,9 +9927,6 @@ struct phys_device_features2_chain {
     VkPhysicalDevicePipelinePropertiesFeaturesEXT PhysicalDevicePipelinePropertiesFeaturesEXT{};
     VkPhysicalDevicePipelineProtectedAccessFeatures PhysicalDevicePipelineProtectedAccessFeatures{};
     VkPhysicalDevicePipelineRobustnessFeatures PhysicalDevicePipelineRobustnessFeatures{};
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-    VkPhysicalDevicePortabilitySubsetFeaturesKHR PhysicalDevicePortabilitySubsetFeaturesKHR{};
-#endif  // VK_ENABLE_BETA_EXTENSIONS
     VkPhysicalDevicePresentId2FeaturesKHR PhysicalDevicePresentId2FeaturesKHR{};
     VkPhysicalDevicePresentIdFeaturesKHR PhysicalDevicePresentIdFeaturesKHR{};
     VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR{};
@@ -9960,6 +9960,7 @@ struct phys_device_features2_chain {
     VkPhysicalDeviceShaderConstantDataFeaturesKHR PhysicalDeviceShaderConstantDataFeaturesKHR{};
     VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures PhysicalDeviceShaderDemoteToHelperInvocationFeatures{};
     VkPhysicalDeviceShaderDrawParametersFeatures PhysicalDeviceShaderDrawParametersFeatures{};
+    VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT{};
     VkPhysicalDeviceShaderExpectAssumeFeatures PhysicalDeviceShaderExpectAssumeFeatures{};
     VkPhysicalDeviceShaderFloat16Int8Features PhysicalDeviceShaderFloat16Int8Features{};
     VkPhysicalDeviceShaderFloat8FeaturesEXT PhysicalDeviceShaderFloat8FeaturesEXT{};
@@ -10042,6 +10043,7 @@ struct phys_device_features2_chain {
         PhysicalDeviceCooperativeMatrixFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR;
         PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.sType =
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT;
+        PhysicalDeviceCooperativeVectorFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
         PhysicalDeviceCopyMemoryIndirectFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR;
         PhysicalDeviceCustomBorderColorFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT;
         PhysicalDeviceCustomResolveFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT;
@@ -10069,6 +10071,8 @@ struct phys_device_features2_chain {
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT;
         PhysicalDeviceExtendedDynamicStateFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT;
         PhysicalDeviceExtendedFlagsFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR;
+        PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.sType =
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
         PhysicalDeviceFaultFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT;
         PhysicalDeviceFaultFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_KHR;
         PhysicalDeviceFragmentDensityMap2FeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT;
@@ -10142,9 +10146,6 @@ struct phys_device_features2_chain {
         PhysicalDevicePipelinePropertiesFeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT;
         PhysicalDevicePipelineProtectedAccessFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES;
         PhysicalDevicePipelineRobustnessFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES;
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        PhysicalDevicePortabilitySubsetFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         PhysicalDevicePresentId2FeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR;
         PhysicalDevicePresentIdFeaturesKHR.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR;
         PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR.sType =
@@ -10188,6 +10189,8 @@ struct phys_device_features2_chain {
         PhysicalDeviceShaderDemoteToHelperInvocationFeatures.sType =
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES;
         PhysicalDeviceShaderDrawParametersFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES;
+        PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.sType =
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
         PhysicalDeviceShaderExpectAssumeFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES;
         PhysicalDeviceShaderFloat16Int8Features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
         PhysicalDeviceShaderFloat8FeaturesEXT.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT;
@@ -10311,6 +10314,8 @@ struct phys_device_features2_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCooperativeMatrixFeaturesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME))
+            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCooperativeVectorFeaturesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_COPY_MEMORY_INDIRECT_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceCopyMemoryIndirectFeaturesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_CUSTOM_BORDER_COLOR_EXTENSION_NAME))
@@ -10358,6 +10363,8 @@ struct phys_device_features2_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceExtendedDynamicStateFeaturesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_EXTENDED_FLAGS_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceExtendedFlagsFeaturesKHR));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME))
+            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_DEVICE_FAULT_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceFaultFeaturesEXT));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_DEVICE_FAULT_EXTENSION_NAME))
@@ -10499,10 +10506,6 @@ struct phys_device_features2_chain {
         if ((gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_PIPELINE_ROBUSTNESS_EXTENSION_NAME)) &&
             (gpu.api_version < VK_API_VERSION_1_4 || show_promoted_structs))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDevicePipelineRobustnessFeatures));
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME))
-            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDevicePortabilitySubsetFeaturesKHR));
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_PRESENT_ID_2_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDevicePresentId2FeaturesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_PRESENT_ID_EXTENSION_NAME))
@@ -10579,6 +10582,9 @@ struct phys_device_features2_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceShaderDemoteToHelperInvocationFeatures));
         if (gpu.api_version == VK_API_VERSION_1_1 || show_promoted_structs)
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceShaderDrawParametersFeatures));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME))
+            chain_members.push_back(
+                reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT));
         if ((gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_SHADER_EXPECT_ASSUME_EXTENSION_NAME)) &&
             (gpu.api_version < VK_API_VERSION_1_4 || show_promoted_structs))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&PhysicalDeviceShaderExpectAssumeFeatures));
@@ -10888,6 +10894,13 @@ void chain_iterator_phys_device_features2(Printer& p, AppGpu& gpu, bool show_pro
             DumpVkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(p, name, *props);
             p.AddNewline();
         }
+        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT) {
+            const VkPhysicalDeviceCooperativeVectorFeaturesEXT* props =
+                (const VkPhysicalDeviceCooperativeVectorFeaturesEXT*)structure;
+            const char* name = "VkPhysicalDeviceCooperativeVectorFeaturesEXT";
+            DumpVkPhysicalDeviceCooperativeVectorFeaturesEXT(p, name, *props);
+            p.AddNewline();
+        }
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR) {
             const VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR* props =
                 (const VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR*)structure;
@@ -11057,6 +11070,13 @@ void chain_iterator_phys_device_features2(Printer& p, AppGpu& gpu, bool show_pro
             const VkPhysicalDeviceExtendedFlagsFeaturesKHR* props = (const VkPhysicalDeviceExtendedFlagsFeaturesKHR*)structure;
             const char* name = "VkPhysicalDeviceExtendedFlagsFeaturesKHR";
             DumpVkPhysicalDeviceExtendedFlagsFeaturesKHR(p, name, *props);
+            p.AddNewline();
+        }
+        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT) {
+            const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* props =
+                (const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*)structure;
+            const char* name = "VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT";
+            DumpVkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(p, name, *props);
             p.AddNewline();
         }
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT) {
@@ -11613,15 +11633,6 @@ void chain_iterator_phys_device_features2(Printer& p, AppGpu& gpu, bool show_pro
             }
             p.AddNewline();
         }
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR && p.Type() != OutputType::json) {
-            const VkPhysicalDevicePortabilitySubsetFeaturesKHR* props =
-                (const VkPhysicalDevicePortabilitySubsetFeaturesKHR*)structure;
-            const char* name = "VkPhysicalDevicePortabilitySubsetFeaturesKHR";
-            DumpVkPhysicalDevicePortabilitySubsetFeaturesKHR(p, name, *props);
-            p.AddNewline();
-        }
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR) {
             const VkPhysicalDevicePresentId2FeaturesKHR* props = (const VkPhysicalDevicePresentId2FeaturesKHR*)structure;
             const char* name = "VkPhysicalDevicePresentId2FeaturesKHR";
@@ -11906,6 +11917,13 @@ void chain_iterator_phys_device_features2(Printer& p, AppGpu& gpu, bool show_pro
                 (const VkPhysicalDeviceShaderDrawParametersFeatures*)structure;
             const char* name = "VkPhysicalDeviceShaderDrawParametersFeatures";
             DumpVkPhysicalDeviceShaderDrawParametersFeatures(p, name, *props);
+            p.AddNewline();
+        }
+        if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT) {
+            const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* props =
+                (const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*)structure;
+            const char* name = "VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT";
+            DumpVkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(p, name, *props);
             p.AddNewline();
         }
         if (structure->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES) {
