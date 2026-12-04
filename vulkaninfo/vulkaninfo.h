@@ -607,16 +607,8 @@ struct AppInstance {
         }
 
         const VkInstanceCreateInfo inst_info = {
-            VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
-            &dbg_info,
-            (CheckExtensionEnabled(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME)
-                 ? static_cast<VkInstanceCreateFlags>(VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR)
-                 : 0),
-            &app_info,
-            0,
-            nullptr,
-            static_cast<uint32_t>(inst_exts.size()),
-            inst_exts.data()};
+            VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,  &dbg_info,       (0), &app_info, 0, nullptr,
+            static_cast<uint32_t>(inst_exts.size()), inst_exts.data()};
 
         VkResult err = vkCreateInstance(&inst_info, nullptr, &instance);
         if (err == VK_ERROR_INCOMPATIBLE_DRIVER) {
@@ -683,9 +675,6 @@ struct AppInstance {
                 inst_extensions.push_back(ext.extensionName);
             }
             if (strcmp(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME, ext.extensionName) == 0) {
-                inst_extensions.push_back(ext.extensionName);
-            }
-            if (strcmp(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME, ext.extensionName) == 0) {
                 inst_extensions.push_back(ext.extensionName);
             }
             if (strcmp(VK_KHR_SURFACE_EXTENSION_NAME, ext.extensionName) == 0) {
@@ -1557,14 +1546,6 @@ util::vulkaninfo_optional<VkDeviceGroupPresentCapabilitiesKHR> GetGroupCapabilit
     // Build create info for logical device made from all physical devices in this group.
     std::vector<std::string> extensions_list = {VK_KHR_SWAPCHAIN_EXTENSION_NAME, VK_KHR_DEVICE_GROUP_EXTENSION_NAME};
 
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-    for (const auto& extension : inst.AppGetPhysicalDeviceLayerExtensions(group.physicalDevices[0], nullptr)) {
-        if (std::string(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME) == extension.extensionName) {
-            extensions_list.push_back(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
-        }
-    }
-#endif
-
     VkDeviceGroupDeviceCreateInfoKHR dg_ci = {VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO_KHR, nullptr,
                                               group.physicalDeviceCount, group.physicalDevices};
 
@@ -1890,11 +1871,6 @@ struct AppGpu {
             if (std::string(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME) == extension.extensionName) {
                 extensions_to_enable.push_back(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
             }
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-            if (std::string(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME) == extension.extensionName) {
-                extensions_to_enable.push_back(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
-            }
-#endif
         }
 
         const float queue_priority = 1.0f;
