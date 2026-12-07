@@ -54,7 +54,7 @@ class MockICD : public ::testing::Test {
         ASSERT_NE(physical_device, nullptr);
 
         VkDeviceCreateInfo device_create_info{};
-        std::array<const char*, 1> device_extension_to_enable = {"VK_KHR_swapchain"};
+        std::array<const char*, 2> device_extension_to_enable = {"VK_KHR_swapchain", "VK_KHR_display_swapchain"};
         device_create_info.enabledExtensionCount = static_cast<uint32_t>(device_extension_to_enable.size());
         device_create_info.ppEnabledExtensionNames = device_extension_to_enable.data();
         res = vkCreateDevice(physical_device, &device_create_info, nullptr, &device);
@@ -360,6 +360,13 @@ TEST_F(MockICD, vkGetPhysicalDeviceSurfaceCapabilities2KHR) {
     ASSERT_EQ(surface_capabilities2.surfaceCapabilities.minImageExtent.height, 1);
     ASSERT_EQ(surface_capabilities2.surfaceCapabilities.maxImageArrayLayers, 128);
     ASSERT_EQ(surface_capabilities2.surfaceCapabilities.currentTransform, VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR);
+
+    VkSharedPresentSurfaceCapabilitiesKHR shared_present_capabilities{};
+    shared_present_capabilities.sType = VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR;
+    surface_capabilities2.pNext = &shared_present_capabilities;
+    res = vkGetPhysicalDeviceSurfaceCapabilities2KHR(physical_device, &surface_info, &surface_capabilities2);
+    ASSERT_EQ(res, VK_SUCCESS);
+    ASSERT_TRUE(shared_present_capabilities.sharedPresentSupportedUsageFlags & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT);
     vkDestroySurfaceKHR(instance, surface, nullptr);
 }
 
@@ -929,6 +936,70 @@ TEST_F(MockICD, SwapchainLifeCycle) {
     ASSERT_EQ(image_index, 0);
 
     vkDestroySwapchainKHR(device, swapchain, nullptr);
+    vkDestroySurfaceKHR(instance, surface, nullptr);
+}
+
+// Destroying one swapchain must not drop the images of another
+TEST_F(MockICD, SwapchainDestroyKeepsOtherSwapchains) {
+    VkResult res = VK_SUCCESS;
+    VkSurfaceKHR surface{};
+    res = create_surface(instance, surface);
+    ASSERT_EQ(res, VK_SUCCESS);
+
+    VkSwapchainCreateInfoKHR swapchain_create_info{};
+    swapchain_create_info.surface = surface;
+    swapchain_create_info.minImageCount = 1;
+    VkSwapchainKHR first{};
+    VkSwapchainKHR second{};
+    ASSERT_EQ(vkCreateSwapchainKHR(device, &swapchain_create_info, nullptr, &first), VK_SUCCESS);
+    ASSERT_EQ(vkCreateSwapchainKHR(device, &swapchain_create_info, nullptr, &second), VK_SUCCESS);
+    vkDestroySwapchainKHR(device, first, nullptr);
+
+    uint32_t count = 1;
+    VkImage image = VK_NULL_HANDLE;
+    res = vkGetSwapchainImagesKHR(device, second, &count, &image);
+    ASSERT_EQ(res, VK_SUCCESS);
+    ASSERT_NE(image, VK_NULL_HANDLE);
+
+    vkDestroySwapchainKHR(device, second, nullptr);
+    vkDestroySurfaceKHR(instance, surface, nullptr);
+}
+
+/*
+ * Exercises the following commands:
+ * vkCreateSharedSwapchainsKHR
+ * vkGetSwapchainImagesKHR
+ */
+TEST_F(MockICD, SharedSwapchainLifeCycle) {
+    VkResult res = VK_SUCCESS;
+    VkSurfaceKHR surface{};
+    res = create_surface(instance, surface);
+    ASSERT_EQ(res, VK_SUCCESS);
+
+    auto create_shared_swapchains =
+        reinterpret_cast<PFN_vkCreateSharedSwapchainsKHR>(vkGetDeviceProcAddr(device, "vkCreateSharedSwapchainsKHR"));
+    ASSERT_NE(create_shared_swapchains, nullptr);
+
+    std::array<VkSwapchainCreateInfoKHR, 2> swapchain_create_infos{};
+    for (auto& info : swapchain_create_infos) {
+        info.surface = surface;
+        info.minImageCount = 1;
+    }
+    std::array<VkSwapchainKHR, 2> swapchains{};
+    res = create_shared_swapchains(device, static_cast<uint32_t>(swapchains.size()), swapchain_create_infos.data(), nullptr,
+                                   swapchains.data());
+    ASSERT_EQ(res, VK_SUCCESS);
+
+    for (VkSwapchainKHR swapchain : swapchains) {
+        ASSERT_NE(swapchain, VK_NULL_HANDLE);
+        uint32_t count = 1;
+        VkImage image = VK_NULL_HANDLE;
+        res = vkGetSwapchainImagesKHR(device, swapchain, &count, &image);
+        ASSERT_EQ(res, VK_SUCCESS);
+        ASSERT_NE(image, VK_NULL_HANDLE);
+    }
+
+    for (VkSwapchainKHR swapchain : swapchains) vkDestroySwapchainKHR(device, swapchain, nullptr);
     vkDestroySurfaceKHR(instance, surface, nullptr);
 }
 
