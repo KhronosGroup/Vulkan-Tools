@@ -319,6 +319,11 @@ CUSTOM_C_INTERCEPTS = {
             present_mode_compatibility->pPresentModes[2] = VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR;
         }
     }
+
+    auto *shared_present_capabilities = lvl_find_mod_in_chain<VkSharedPresentSurfaceCapabilitiesKHR>(pSurfaceCapabilities->pNext);
+    if (shared_present_capabilities) {
+        shared_present_capabilities->sharedPresentSupportedUsageFlags = pSurfaceCapabilities->surfaceCapabilities.supportedUsageFlags;
+    }
     return VK_SUCCESS;
 ''',
 'vkGetInstanceProcAddr': '''
@@ -876,9 +881,19 @@ CUSTOM_C_INTERCEPTS = {
     }
     return VK_SUCCESS;
 ''',
+'vkCreateSharedSwapchainsKHR': '''
+    unique_lock_t lock(global_lock);
+    for (uint32_t i = 0; i < swapchainCount; ++i) {
+        pSwapchains[i] = (VkSwapchainKHR)global_unique_handle++;
+        for (uint32_t j = 0; j < icd_swapchain_image_count; ++j) {
+            swapchain_image_map[pSwapchains[i]][j] = (VkImage)global_unique_handle++;
+        }
+    }
+    return VK_SUCCESS;
+''',
 'vkDestroySwapchainKHR': '''
     unique_lock_t lock(global_lock);
-    swapchain_image_map.clear();
+    swapchain_image_map.erase(swapchain);
 ''',
 'vkGetSwapchainImagesKHR': '''
     if (!pSwapchainImages) {
