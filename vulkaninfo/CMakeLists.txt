@@ -53,6 +53,9 @@ if(WIN32)
     configure_file(vulkaninfo.rc.in ${CMAKE_CURRENT_BINARY_DIR}/vulkaninfo.rc)
 
     target_sources(vulkaninfo PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/vulkaninfo.rc)
+
+    # Enable utf-8 in win32 API calls
+    target_sources(vulkaninfo PRIVATE vulkaninfo.manifest)
 endif()
 
 target_include_directories(vulkaninfo PRIVATE
