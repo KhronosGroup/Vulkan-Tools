@@ -1206,6 +1206,8 @@ std::string VkDriverIdString(VkDriverId value) {
             return "DRIVER_ID_MOMOTEN";
         case (VK_DRIVER_ID_AURORA_BOREALIS):
             return "DRIVER_ID_AURORA_BOREALIS";
+        case (VK_DRIVER_ID_MESA_DORAJI):
+            return "DRIVER_ID_MESA_DORAJI";
         default:
             return std::string("UNKNOWN_VkDriverId_value") + std::to_string(value);
     }
@@ -2194,6 +2196,8 @@ std::string VkResultString(VkResult value) {
             return "ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR";
         case (VK_ERROR_COMPRESSION_EXHAUSTED_EXT):
             return "ERROR_COMPRESSION_EXHAUSTED_EXT";
+        case (VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV):
+            return "ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV";
         case (VK_INCOMPATIBLE_SHADER_BINARY_EXT):
             return "INCOMPATIBLE_SHADER_BINARY_EXT";
         case (VK_PIPELINE_BINARY_MISSING_KHR):
@@ -4118,6 +4122,168 @@ void DumpVkVideoEncodeContentFlagBitsKHR(Printer& p, std::string name, VkVideoEn
     }
 }
 
+std::vector<const char*> VkVideoEncodeDownsampleFactorFlagBitsNVGetStrings(VkVideoEncodeDownsampleFactorFlagBitsNV value) {
+    std::vector<const char*> strings;
+    if (value == 0) {
+        strings.push_back("None");
+        return strings;
+    }
+    if (VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_2X2_BIT_NV & value) strings.push_back("VIDEO_ENCODE_DOWNSAMPLE_FACTOR_2X2_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_4X4_BIT_NV & value) strings.push_back("VIDEO_ENCODE_DOWNSAMPLE_FACTOR_4X4_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_8X8_BIT_NV & value) strings.push_back("VIDEO_ENCODE_DOWNSAMPLE_FACTOR_8X8_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_16X16_BIT_NV & value) strings.push_back("VIDEO_ENCODE_DOWNSAMPLE_FACTOR_16X16_BIT_NV");
+    return strings;
+}
+void DumpVkVideoEncodeDownsampleFactorFlagsNV(Printer& p, std::string name, VkVideoEncodeDownsampleFactorFlagsNV value) {
+    if (static_cast<VkVideoEncodeDownsampleFactorFlagBitsNV>(value) == 0) {
+        ArrayWrapper arr(p, name, 0);
+        if (p.Type() != OutputType::json && p.Type() != OutputType::vkconfig_output) p.SetAsType().PrintString("None");
+        return;
+    }
+    auto strings = VkVideoEncodeDownsampleFactorFlagBitsNVGetStrings(static_cast<VkVideoEncodeDownsampleFactorFlagBitsNV>(value));
+    ArrayWrapper arr(p, name, strings.size());
+    for (auto& str : strings) {
+        if (p.Type() == OutputType::json)
+            p.SetAsType().PrintString(std::string("VK_") + str);
+        else
+            p.SetAsType().PrintString(str);
+    }
+}
+void DumpVkVideoEncodeDownsampleFactorFlagBitsNV(Printer& p, std::string name, VkVideoEncodeDownsampleFactorFlagBitsNV value) {
+    auto strings = VkVideoEncodeDownsampleFactorFlagBitsNVGetStrings(value);
+    if (strings.size() > 0) {
+        if (p.Type() == OutputType::json)
+            p.PrintKeyString(name, std::string("VK_") + strings.at(0));
+        else
+            p.PrintKeyString(name, strings.at(0));
+    }
+}
+
+std::vector<const char*> VkVideoEncodeDownsampledPictureComponentFlagBitsNVGetStrings(
+    VkVideoEncodeDownsampledPictureComponentFlagBitsNV value) {
+    std::vector<const char*> strings;
+    if (value == 0) {
+        strings.push_back("None");
+        return strings;
+    }
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_LUMA_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_LUMA_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_CHROMA_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_CHROMA_BIT_NV");
+    return strings;
+}
+void DumpVkVideoEncodeDownsampledPictureComponentFlagsNV(Printer& p, std::string name,
+                                                         VkVideoEncodeDownsampledPictureComponentFlagsNV value) {
+    if (static_cast<VkVideoEncodeDownsampledPictureComponentFlagBitsNV>(value) == 0) {
+        ArrayWrapper arr(p, name, 0);
+        if (p.Type() != OutputType::json && p.Type() != OutputType::vkconfig_output) p.SetAsType().PrintString("None");
+        return;
+    }
+    auto strings = VkVideoEncodeDownsampledPictureComponentFlagBitsNVGetStrings(
+        static_cast<VkVideoEncodeDownsampledPictureComponentFlagBitsNV>(value));
+    ArrayWrapper arr(p, name, strings.size());
+    for (auto& str : strings) {
+        if (p.Type() == OutputType::json)
+            p.SetAsType().PrintString(std::string("VK_") + str);
+        else
+            p.SetAsType().PrintString(str);
+    }
+}
+void DumpVkVideoEncodeDownsampledPictureComponentFlagBitsNV(Printer& p, std::string name,
+                                                            VkVideoEncodeDownsampledPictureComponentFlagBitsNV value) {
+    auto strings = VkVideoEncodeDownsampledPictureComponentFlagBitsNVGetStrings(value);
+    if (strings.size() > 0) {
+        if (p.Type() == OutputType::json)
+            p.PrintKeyString(name, std::string("VK_") + strings.at(0));
+        else
+            p.PrintKeyString(name, strings.at(0));
+    }
+}
+
+std::vector<const char*> VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNVGetStrings(
+    VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV value) {
+    std::vector<const char*> strings;
+    if (value == 0) {
+        strings.push_back("None");
+        return strings;
+    }
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_INPUT_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_INPUT_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_IMPLEMENTATION_DOWNSAMPLING_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_IMPLEMENTATION_DOWNSAMPLING_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_ENCODE_INPUT_MARGIN_READ_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_ENCODE_INPUT_MARGIN_READ_BIT_NV");
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_MARGIN_READ_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_MARGIN_READ_BIT_NV");
+    return strings;
+}
+void DumpVkVideoEncodeDownsampledPicturesCapabilityFlagsNV(Printer& p, std::string name,
+                                                           VkVideoEncodeDownsampledPicturesCapabilityFlagsNV value) {
+    if (static_cast<VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV>(value) == 0) {
+        ArrayWrapper arr(p, name, 0);
+        if (p.Type() != OutputType::json && p.Type() != OutputType::vkconfig_output) p.SetAsType().PrintString("None");
+        return;
+    }
+    auto strings = VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNVGetStrings(
+        static_cast<VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV>(value));
+    ArrayWrapper arr(p, name, strings.size());
+    for (auto& str : strings) {
+        if (p.Type() == OutputType::json)
+            p.SetAsType().PrintString(std::string("VK_") + str);
+        else
+            p.SetAsType().PrintString(str);
+    }
+}
+void DumpVkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV(Printer& p, std::string name,
+                                                              VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV value) {
+    auto strings = VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNVGetStrings(value);
+    if (strings.size() > 0) {
+        if (p.Type() == OutputType::json)
+            p.PrintKeyString(name, std::string("VK_") + strings.at(0));
+        else
+            p.PrintKeyString(name, strings.at(0));
+    }
+}
+
+std::vector<const char*> VkVideoEncodeDownsampledReferenceSourceFlagBitsNVGetStrings(
+    VkVideoEncodeDownsampledReferenceSourceFlagBitsNV value) {
+    std::vector<const char*> strings;
+    if (value == 0) {
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_NONE_NV");
+        return strings;
+    }
+    if (VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_IMPLEMENTATION_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_IMPLEMENTATION_BIT_NV");
+    return strings;
+}
+void DumpVkVideoEncodeDownsampledReferenceSourceFlagsNV(Printer& p, std::string name,
+                                                        VkVideoEncodeDownsampledReferenceSourceFlagsNV value) {
+    if (static_cast<VkVideoEncodeDownsampledReferenceSourceFlagBitsNV>(value) == 0) {
+        ArrayWrapper arr(p, name, 0);
+        if (p.Type() != OutputType::json && p.Type() != OutputType::vkconfig_output) p.SetAsType().PrintString("None");
+        return;
+    }
+    auto strings = VkVideoEncodeDownsampledReferenceSourceFlagBitsNVGetStrings(
+        static_cast<VkVideoEncodeDownsampledReferenceSourceFlagBitsNV>(value));
+    ArrayWrapper arr(p, name, strings.size());
+    for (auto& str : strings) {
+        if (p.Type() == OutputType::json)
+            p.SetAsType().PrintString(std::string("VK_") + str);
+        else
+            p.SetAsType().PrintString(str);
+    }
+}
+void DumpVkVideoEncodeDownsampledReferenceSourceFlagBitsNV(Printer& p, std::string name,
+                                                           VkVideoEncodeDownsampledReferenceSourceFlagBitsNV value) {
+    auto strings = VkVideoEncodeDownsampledReferenceSourceFlagBitsNVGetStrings(value);
+    if (strings.size() > 0) {
+        if (p.Type() == OutputType::json)
+            p.PrintKeyString(name, std::string("VK_") + strings.at(0));
+        else
+            p.PrintKeyString(name, strings.at(0));
+    }
+}
+
 std::vector<const char*> VkVideoEncodeFeedbackFlagBitsKHRGetStrings(VkVideoEncodeFeedbackFlagBitsKHR value) {
     std::vector<const char*> strings;
     if (value == 0) {
@@ -4619,6 +4785,47 @@ void DumpVkVideoEncodeRateControlModeFlagsKHR(Printer& p, std::string name, VkVi
 }
 void DumpVkVideoEncodeRateControlModeFlagBitsKHR(Printer& p, std::string name, VkVideoEncodeRateControlModeFlagBitsKHR value) {
     auto strings = VkVideoEncodeRateControlModeFlagBitsKHRGetStrings(value);
+    if (strings.size() > 0) {
+        if (p.Type() == OutputType::json)
+            p.PrintKeyString(name, std::string("VK_") + strings.at(0));
+        else
+            p.PrintKeyString(name, strings.at(0));
+    }
+}
+
+std::vector<const char*> VkVideoEncodeRateLimitedQuantizationMapFlagBitsNVGetStrings(
+    VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV value) {
+    std::vector<const char*> strings;
+    if (value == 0) {
+        strings.push_back("None");
+        return strings;
+    }
+    if (VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_NEGATIVE_DELTAS_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_NEGATIVE_DELTAS_BIT_NV");
+    if (VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_POSITIVE_DELTAS_BIT_NV & value)
+        strings.push_back("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_POSITIVE_DELTAS_BIT_NV");
+    return strings;
+}
+void DumpVkVideoEncodeRateLimitedQuantizationMapFlagsNV(Printer& p, std::string name,
+                                                        VkVideoEncodeRateLimitedQuantizationMapFlagsNV value) {
+    if (static_cast<VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV>(value) == 0) {
+        ArrayWrapper arr(p, name, 0);
+        if (p.Type() != OutputType::json && p.Type() != OutputType::vkconfig_output) p.SetAsType().PrintString("None");
+        return;
+    }
+    auto strings = VkVideoEncodeRateLimitedQuantizationMapFlagBitsNVGetStrings(
+        static_cast<VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV>(value));
+    ArrayWrapper arr(p, name, strings.size());
+    for (auto& str : strings) {
+        if (p.Type() == OutputType::json)
+            p.SetAsType().PrintString(std::string("VK_") + str);
+        else
+            p.SetAsType().PrintString(str);
+    }
+}
+void DumpVkVideoEncodeRateLimitedQuantizationMapFlagBitsNV(Printer& p, std::string name,
+                                                           VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV value) {
+    auto strings = VkVideoEncodeRateLimitedQuantizationMapFlagBitsNVGetStrings(value);
     if (strings.size() > 0) {
         if (p.Type() == OutputType::json)
             p.PrintKeyString(name, std::string("VK_") + strings.at(0));
@@ -5341,6 +5548,8 @@ void DumpVkVideoEncodeAV1ProfileInfoKHR(Printer& p, std::string name, const VkVi
 void DumpVkVideoEncodeAV1QuantizationMapCapabilitiesKHR(Printer& p, std::string name,
                                                         const VkVideoEncodeAV1QuantizationMapCapabilitiesKHR& obj);
 void DumpVkVideoEncodeCapabilitiesKHR(Printer& p, std::string name, const VkVideoEncodeCapabilitiesKHR& obj);
+void DumpVkVideoEncodeDownsampledPicturesCapabilitiesNV(Printer& p, std::string name,
+                                                        const VkVideoEncodeDownsampledPicturesCapabilitiesNV& obj);
 void DumpVkVideoEncodeFeedback2CapabilitiesKHR(Printer& p, std::string name, const VkVideoEncodeFeedback2CapabilitiesKHR& obj);
 void DumpVkVideoEncodeH264CapabilitiesKHR(Printer& p, std::string name, const VkVideoEncodeH264CapabilitiesKHR& obj);
 void DumpVkVideoEncodeH264ProfileInfoKHR(Printer& p, std::string name, const VkVideoEncodeH264ProfileInfoKHR& obj);
@@ -5356,6 +5565,8 @@ void DumpVkVideoEncodeProfileRgbConversionInfoVALVE(Printer& p, std::string name
                                                     const VkVideoEncodeProfileRgbConversionInfoVALVE& obj);
 void DumpVkVideoEncodeQuantizationMapCapabilitiesKHR(Printer& p, std::string name,
                                                      const VkVideoEncodeQuantizationMapCapabilitiesKHR& obj);
+void DumpVkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(Printer& p, std::string name,
+                                                               const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& obj);
 void DumpVkVideoEncodeRgbConversionCapabilitiesVALVE(Printer& p, std::string name,
                                                      const VkVideoEncodeRgbConversionCapabilitiesVALVE& obj);
 void DumpVkVideoEncodeUsageInfoKHR(Printer& p, std::string name, const VkVideoEncodeUsageInfoKHR& obj);
@@ -8480,6 +8691,16 @@ void DumpVkVideoEncodeCapabilitiesKHR(Printer& p, std::string name, const VkVide
     DumpVkExtent2D(p, "encodeInputPictureGranularity", obj.encodeInputPictureGranularity);
     DumpVkVideoEncodeFeedbackFlagsKHR(p, "supportedEncodeFeedbackFlags", obj.supportedEncodeFeedbackFlags);
 }
+void DumpVkVideoEncodeDownsampledPicturesCapabilitiesNV(Printer& p, std::string name,
+                                                        const VkVideoEncodeDownsampledPicturesCapabilitiesNV& obj) {
+    ObjectWrapper object{p, name};
+    DumpVkVideoEncodeDownsampledPicturesCapabilityFlagsNV(p, "flags", obj.flags);
+    DumpVkVideoEncodeDownsampledReferenceSourceFlagsNV(p, "supportedReferenceSources", obj.supportedReferenceSources);
+    DumpVkExtent2D(p, "minEncodeInputCodedExtent", obj.minEncodeInputCodedExtent);
+    DumpVkVideoEncodeDownsampleFactorFlagsNV(p, "supportedDownsampleFactors", obj.supportedDownsampleFactors);
+    DumpVkVideoEncodeDownsampledPictureComponentFlagsNV(p, "requiredComponents", obj.requiredComponents);
+    DumpVkExtent2D(p, "downsampledPictureGranularity", obj.downsampledPictureGranularity);
+}
 void DumpVkVideoEncodeFeedback2CapabilitiesKHR(Printer& p, std::string name, const VkVideoEncodeFeedback2CapabilitiesKHR& obj) {
     ObjectWrapper object{p, name};
     p.SetMinKeyWidth(30);
@@ -8566,6 +8787,11 @@ void DumpVkVideoEncodeQuantizationMapCapabilitiesKHR(Printer& p, std::string nam
                                                      const VkVideoEncodeQuantizationMapCapabilitiesKHR& obj) {
     ObjectWrapper object{p, name};
     DumpVkExtent2D(p, "maxQuantizationMapExtent", obj.maxQuantizationMapExtent);
+}
+void DumpVkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(Printer& p, std::string name,
+                                                               const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV& obj) {
+    ObjectWrapper object{p, name};
+    DumpVkVideoEncodeRateLimitedQuantizationMapFlagsNV(p, "rateLimitedDeltaFlags", obj.rateLimitedDeltaFlags);
 }
 void DumpVkVideoEncodeRgbConversionCapabilitiesVALVE(Printer& p, std::string name,
                                                      const VkVideoEncodeRgbConversionCapabilitiesVALVE& obj) {
@@ -12921,6 +13147,7 @@ struct video_capabilities_chain {
     VkVideoEncodeAV1CapabilitiesKHR VideoEncodeAV1CapabilitiesKHR{};
     VkVideoEncodeAV1QuantizationMapCapabilitiesKHR VideoEncodeAV1QuantizationMapCapabilitiesKHR{};
     VkVideoEncodeCapabilitiesKHR VideoEncodeCapabilitiesKHR{};
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV VideoEncodeDownsampledPicturesCapabilitiesNV{};
     VkVideoEncodeFeedback2CapabilitiesKHR VideoEncodeFeedback2CapabilitiesKHR{};
     VkVideoEncodeH264CapabilitiesKHR VideoEncodeH264CapabilitiesKHR{};
     VkVideoEncodeH264QuantizationMapCapabilitiesKHR VideoEncodeH264QuantizationMapCapabilitiesKHR{};
@@ -12928,6 +13155,7 @@ struct video_capabilities_chain {
     VkVideoEncodeH265QuantizationMapCapabilitiesKHR VideoEncodeH265QuantizationMapCapabilitiesKHR{};
     VkVideoEncodeIntraRefreshCapabilitiesKHR VideoEncodeIntraRefreshCapabilitiesKHR{};
     VkVideoEncodeQuantizationMapCapabilitiesKHR VideoEncodeQuantizationMapCapabilitiesKHR{};
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV VideoEncodeRateLimitedQuantizationMapCapabilitiesNV{};
     VkVideoEncodeRgbConversionCapabilitiesVALVE VideoEncodeRgbConversionCapabilitiesVALVE{};
     void initialize_chain(AppGpu& gpu) noexcept {
         VideoDecodeAV1CapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR;
@@ -12938,6 +13166,7 @@ struct video_capabilities_chain {
         VideoEncodeAV1CapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR;
         VideoEncodeAV1QuantizationMapCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR;
         VideoEncodeCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR;
+        VideoEncodeDownsampledPicturesCapabilitiesNV.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
         VideoEncodeFeedback2CapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR;
         VideoEncodeH264CapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR;
         VideoEncodeH264QuantizationMapCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR;
@@ -12945,6 +13174,8 @@ struct video_capabilities_chain {
         VideoEncodeH265QuantizationMapCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR;
         VideoEncodeIntraRefreshCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR;
         VideoEncodeQuantizationMapCapabilitiesKHR.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR;
+        VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.sType =
+            VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
         VideoEncodeRgbConversionCapabilitiesVALVE.sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE;
         std::vector<VkBaseOutStructure*> chain_members{};
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_DECODE_AV1_EXTENSION_NAME))
@@ -12963,6 +13194,8 @@ struct video_capabilities_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeAV1QuantizationMapCapabilitiesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_ENCODE_QUEUE_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeCapabilitiesKHR));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME))
+            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeDownsampledPicturesCapabilitiesNV));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_ENCODE_FEEDBACK_2_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeFeedback2CapabilitiesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_ENCODE_H264_EXTENSION_NAME))
@@ -12977,6 +13210,8 @@ struct video_capabilities_chain {
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeIntraRefreshCapabilitiesKHR));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_ENCODE_QUANTIZATION_MAP_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeQuantizationMapCapabilitiesKHR));
+        if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME))
+            chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeRateLimitedQuantizationMapCapabilitiesNV));
         if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_VALVE_VIDEO_ENCODE_RGB_CONVERSION_EXTENSION_NAME))
             chain_members.push_back(reinterpret_cast<VkBaseOutStructure*>(&VideoEncodeRgbConversionCapabilitiesVALVE));
 
@@ -13047,6 +13282,13 @@ void chain_iterator_video_capabilities(Printer& p, AppGpu& gpu, const void* plac
             DumpVkVideoEncodeCapabilitiesKHR(p, name, *props);
             p.AddNewline();
         }
+        if (structure->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV) {
+            const VkVideoEncodeDownsampledPicturesCapabilitiesNV* props =
+                (const VkVideoEncodeDownsampledPicturesCapabilitiesNV*)structure;
+            const char* name = "VkVideoEncodeDownsampledPicturesCapabilitiesNV";
+            DumpVkVideoEncodeDownsampledPicturesCapabilitiesNV(p, name, *props);
+            p.AddNewline();
+        }
         if (structure->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR) {
             const VkVideoEncodeFeedback2CapabilitiesKHR* props = (const VkVideoEncodeFeedback2CapabilitiesKHR*)structure;
             const char* name = "VkVideoEncodeFeedback2CapabilitiesKHR";
@@ -13090,6 +13332,13 @@ void chain_iterator_video_capabilities(Printer& p, AppGpu& gpu, const void* plac
                 (const VkVideoEncodeQuantizationMapCapabilitiesKHR*)structure;
             const char* name = "VkVideoEncodeQuantizationMapCapabilitiesKHR";
             DumpVkVideoEncodeQuantizationMapCapabilitiesKHR(p, name, *props);
+            p.AddNewline();
+        }
+        if (structure->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV) {
+            const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV* props =
+                (const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV*)structure;
+            const char* name = "VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV";
+            DumpVkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(p, name, *props);
             p.AddNewline();
         }
         if (structure->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE) {
@@ -14024,6 +14273,25 @@ std::vector<std::unique_ptr<AppVideoProfile>> enumerate_supported_video_profiles
                             }
                         }
                         if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(
+                                    VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
                             if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_KHR_VIDEO_ENCODE_H264_EXTENSION_NAME)) {
                                 capabilities_chain->VideoEncodeH264CapabilitiesKHR.sType =
                                     VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR;
@@ -14256,6 +14524,25 @@ std::vector<std::unique_ptr<AppVideoProfile>> enumerate_supported_video_profiles
                                 capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE.pNext = nullptr;
                                 *ppnext = &capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE;
                                 ppnext = &capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(
+                                    VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext;
                             }
                         }
                         if (capabilities_chain != nullptr) {
@@ -14506,6 +14793,25 @@ std::vector<std::unique_ptr<AppVideoProfile>> enumerate_supported_video_profiles
                                 capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE.pNext = nullptr;
                                 *ppnext = &capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE;
                                 ppnext = &capabilities_chain->VideoEncodeRgbConversionCapabilitiesVALVE.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(
+                                    VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext;
+                            }
+                        }
+                        if (capabilities_chain != nullptr) {
+                            if (gpu.CheckPhysicalDeviceExtensionIncluded(VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME)) {
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.sType =
+                                    VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
+                                capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext = nullptr;
+                                *ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV;
+                                ppnext = &capabilities_chain->VideoEncodeDownsampledPicturesCapabilitiesNV.pNext;
                             }
                         }
                         if (capabilities_chain != nullptr) {
