@@ -11025,6 +11025,41 @@ struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEA
     typedef VkPhysicalDeviceLinearColorAttachmentFeaturesNV Type;
 };
 
+// Map type VkPhysicalDeviceApplicationDriverStateFeaturesNV to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV
+template <>
+struct LvlTypeMap<VkPhysicalDeviceApplicationDriverStateFeaturesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV> {
+    typedef VkPhysicalDeviceApplicationDriverStateFeaturesNV Type;
+};
+
+// Map type VkPhysicalDeviceApplicationDriverStatePropertiesNV to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV
+template <>
+struct LvlTypeMap<VkPhysicalDeviceApplicationDriverStatePropertiesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV> {
+    typedef VkPhysicalDeviceApplicationDriverStatePropertiesNV Type;
+};
+
+// Map type VkApplicationDriverStateRestoreInfoNV to id VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV
+template <>
+struct LvlTypeMap<VkApplicationDriverStateRestoreInfoNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV> {
+    typedef VkApplicationDriverStateRestoreInfoNV Type;
+};
+
 // Map type VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT to id
 // VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT
 template <>
@@ -14184,6 +14219,111 @@ struct LvlTypeMap<VkYcbcrImageMipmapsImageFormatPropertiesNV> {
 template <>
 struct LvlSTypeMap<VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV> {
     typedef VkYcbcrImageMipmapsImageFormatPropertiesNV Type;
+};
+
+// Map type VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV
+template <>
+struct LvlTypeMap<VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV> {
+    typedef VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV Type;
+};
+
+// Map type VkVideoEncodeDownsampledPicturesCapabilitiesNV to id VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeDownsampledPicturesCapabilitiesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV> {
+    typedef VkVideoEncodeDownsampledPicturesCapabilitiesNV Type;
+};
+
+// Map type VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV to id
+// VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV> {
+    typedef VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV Type;
+};
+
+// Map type VkVideoEncodeDownsampledPicturesInfoNV to id VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeDownsampledPicturesInfoNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV> {
+    typedef VkVideoEncodeDownsampledPicturesInfoNV Type;
+};
+
+// Map type VkVideoEncodeDownsampledPicturesSessionCreateInfoNV to id
+// VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeDownsampledPicturesSessionCreateInfoNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV> {
+    typedef VkVideoEncodeDownsampledPicturesSessionCreateInfoNV Type;
+};
+
+// Map type VkVideoEncodeDownsampledPictureImageCreateInfoNV to id
+// VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeDownsampledPictureImageCreateInfoNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV> {
+    typedef VkVideoEncodeDownsampledPictureImageCreateInfoNV Type;
+};
+
+// Map type VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV to id
+// VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV
+template <>
+struct LvlTypeMap<VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV> {
+    typedef VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV Type;
+};
+
+// Map type VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV to id
+// VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV> {
+    typedef VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV Type;
+};
+
+// Map type VkVideoEncodeRateLimitedQuantizationMapInfoNV to id VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV
+template <>
+struct LvlTypeMap<VkVideoEncodeRateLimitedQuantizationMapInfoNV> {
+    static const VkStructureType kSType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV;
+};
+
+template <>
+struct LvlSTypeMap<VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV> {
+    typedef VkVideoEncodeRateLimitedQuantizationMapInfoNV Type;
 };
 
 // Map type VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE to id

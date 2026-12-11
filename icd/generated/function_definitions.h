@@ -4169,6 +4169,16 @@ GetPipelineIndirectDeviceAddressNV(VkDevice device, const VkPipelineIndirectDevi
     // Not a CREATE or DESTROY function
     return VK_SUCCESS;
 }
+static VKAPI_ATTR VkResult VKAPI_CALL GetApplicationDriverStateDataNV(VkPhysicalDevice physicalDevice, size_t* pDataSize,
+                                                                      void* pData) {
+    // Not a CREATE or DESTROY function
+    return VK_SUCCESS;
+}
+static VKAPI_ATTR VkResult VKAPI_CALL RestoreApplicationDriverStateNV(VkPhysicalDevice physicalDevice,
+                                                                      const VkApplicationDriverStateRestoreInfoNV* pRestoreInfo) {
+    // Not a CREATE or DESTROY function
+    return VK_SUCCESS;
+}
 #ifdef VK_USE_PLATFORM_OHOS
 static VKAPI_ATTR VkResult VKAPI_CALL GetNativeBufferPropertiesOHOS(VkDevice device, const struct OH_NativeBuffer* buffer,
                                                                     VkNativeBufferPropertiesOHOS* pProperties) {
