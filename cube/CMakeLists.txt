@@ -323,6 +323,7 @@ elseif(WIN32)
         ${PROJECT_SOURCE_DIR}/cube/cube.frag
         cube.vert.inc
         cube.frag.inc
+        cube.manifest
     )
 else()
     message(FATAL_ERROR "Unsupported Platform!")
@@ -395,7 +396,9 @@ else()
                    ${PROJECT_SOURCE_DIR}/cube/cube.vert
                    ${PROJECT_SOURCE_DIR}/cube/cube.frag
                    cube.vert.inc
-                   cube.frag.inc)
+                   cube.frag.inc
+                   cubepp.manifest
+                   )
 endif()
 
 target_include_directories(vkcubepp PRIVATE .)
