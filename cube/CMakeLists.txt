@@ -333,6 +333,10 @@ target_compile_definitions(vkcube PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_include_directories(vkcube PRIVATE .)
 target_link_libraries(vkcube ${CMAKE_DL_LIBS} Vulkan::Headers)
 
+if(WIN32 AND MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+    target_link_options(vkcube PRIVATE /LARGEADDRESSAWARE)
+endif()
+
 if (ANDROID)
     install(TARGETS vkcube DESTINATION ${CMAKE_INSTALL_LIBDIR})
 elseif(APPLE)
