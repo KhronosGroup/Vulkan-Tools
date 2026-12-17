@@ -3417,9 +3417,22 @@ void Demo::create_window<WsiPlatform::xcb>() {
 template <>
 void Demo::run<WsiPlatform::wayland>() {
     while (!quit) {
+        // Flush any commands to the server
+        wl_display_flush(wayland_display);
+
         if (pause) {
             wl_display_dispatch(wayland_display);
         } else {
+            // Lock the display event queue in case the driver is doing something on another thread
+            // while we wait, keep pumping events
+            while (wl_display_prepare_read(wayland_display) != 0) {
+                wl_display_dispatch_pending(wayland_display);
+            }
+
+            // Actually do the read from the socket
+            wl_display_read_events(wayland_display);
+
+            // Pump events
             wl_display_dispatch_pending(wayland_display);
             if (initialized && swapchain_ready) {
                 draw();
