@@ -466,6 +466,7 @@ struct demo {
     bool initialized;
     bool swapchain_ready;
     bool is_minimized;
+    bool resize_pending;  // X11: set by ConfigureNotify, handled once after the event queue is drained
     bool use_staging_buffer;
     bool separate_present_queue;
     bool invalid_gpu_selection;
@@ -2856,15 +2857,19 @@ static void demo_create_xlib_window(struct demo *demo) {
 
     XSetWindowAttributes windowAttributes = {};
     windowAttributes.colormap = colormap;
-    windowAttributes.background_pixel = 0xFFFFFFFF;
+    // No background and NorthWest bit gravity stop the X server from filling the window with a solid color
+    // on every resize, so the last presented frame stays visible until a frame at the new size arrives.
+    windowAttributes.background_pixmap = None;
+    windowAttributes.bit_gravity = NorthWestGravity;
     windowAttributes.border_pixel = 0;
     windowAttributes.event_mask = KeyPressMask | KeyReleaseMask | StructureNotifyMask | ExposureMask;
 
     demo->xlib_window = XCreateWindow(demo->xlib_display, RootWindow(demo->xlib_display, vInfoTemplate.screen), 0, 0, demo->width,
                                       demo->height, 0, visualInfo->depth, InputOutput, visualInfo->visual,
-                                      CWBackPixel | CWBorderPixel | CWEventMask | CWColormap, &windowAttributes);
+                                      CWBackPixmap | CWBitGravity | CWBorderPixel | CWEventMask | CWColormap, &windowAttributes);
 
-    XSelectInput(demo->xlib_display, demo->xlib_window, ExposureMask | KeyPressMask);
+    // XSelectInput replaces the event mask given to XCreateWindow, so StructureNotifyMask is needed to get ConfigureNotify
+    XSelectInput(demo->xlib_display, demo->xlib_window, ExposureMask | KeyPressMask | StructureNotifyMask);
     XMapWindow(demo->xlib_display, demo->xlib_window);
     XFlush(demo->xlib_display);
     demo->xlib_wm_delete_window = XInternAtom(demo->xlib_display, "WM_DELETE_WINDOW", False);
@@ -2895,7 +2900,7 @@ static void demo_handle_xlib_event(struct demo *demo, const XEvent *event) {
             if ((demo->width != event->xconfigure.width) || (demo->height != event->xconfigure.height)) {
                 demo->width = event->xconfigure.width;
                 demo->height = event->xconfigure.height;
-                demo_resize(demo);
+                demo->resize_pending = true;
             }
             break;
         default:
@@ -2914,6 +2919,11 @@ static void demo_run_xlib(struct demo *demo) {
         while (XPending(demo->xlib_display) > 0) {
             XNextEvent(demo->xlib_display, &event);
             demo_handle_xlib_event(demo, &event);
+        }
+        // Dragging a window edge can queue many ConfigureNotify events per frame, so only recreate the swapchain once
+        if (demo->resize_pending) {
+            demo->resize_pending = false;
+            demo_resize(demo);
         }
         if (demo->initialized && demo->swapchain_ready) {
             demo_draw(demo);
@@ -2960,7 +2970,7 @@ static void demo_handle_xcb_event(struct demo *demo, const xcb_generic_event_t *
             if ((demo->width != cfg->width) || (demo->height != cfg->height)) {
                 demo->width = cfg->width;
                 demo->height = cfg->height;
-                demo_resize(demo);
+                demo->resize_pending = true;
             }
         } break;
         default:
@@ -2984,6 +2994,11 @@ static void demo_run_xcb(struct demo *demo) {
             free(event);
             event = xcb_poll_for_event(demo->connection);
         }
+        // Dragging a window edge can queue many ConfigureNotify events per frame, so only recreate the swapchain once
+        if (demo->resize_pending) {
+            demo->resize_pending = false;
+            demo_resize(demo);
+        }
         if (demo->initialized && demo->swapchain_ready) {
             demo_draw(demo);
             if (!demo->is_minimized) {
@@ -2999,9 +3014,13 @@ static void demo_create_xcb_window(struct demo *demo) {
 
     demo->xcb_window = xcb_generate_id(demo->connection);
 
-    value_mask = XCB_CW_BACK_PIXEL | XCB_CW_EVENT_MASK;
-    value_list[0] = demo->screen->black_pixel;
-    value_list[1] = XCB_EVENT_MASK_KEY_RELEASE | XCB_EVENT_MASK_EXPOSURE | XCB_EVENT_MASK_STRUCTURE_NOTIFY;
+    // No background and NorthWest bit gravity stop the X server from filling the window with a solid color
+    // on every resize, so the last presented frame stays visible until a frame at the new size arrives.
+    // value_list entries must be in the same order as the XCB_CW_* bits.
+    value_mask = XCB_CW_BACK_PIXMAP | XCB_CW_BIT_GRAVITY | XCB_CW_EVENT_MASK;
+    value_list[0] = XCB_BACK_PIXMAP_NONE;
+    value_list[1] = XCB_GRAVITY_NORTH_WEST;
+    value_list[2] = XCB_EVENT_MASK_KEY_RELEASE | XCB_EVENT_MASK_EXPOSURE | XCB_EVENT_MASK_STRUCTURE_NOTIFY;
 
     xcb_create_window(demo->connection, XCB_COPY_FROM_PARENT, demo->xcb_window, demo->screen->root, 0, 0, demo->width, demo->height,
                       0, XCB_WINDOW_CLASS_INPUT_OUTPUT, demo->screen->root_visual, value_mask, value_list);
