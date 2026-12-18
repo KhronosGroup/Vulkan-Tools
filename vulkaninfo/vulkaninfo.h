@@ -2036,9 +2036,14 @@ struct AppGpu {
         video_profiles = enumerate_supported_video_profiles(*this);
 
         // Display //
-        display_planes = enumerate_display_planes(*this);
-        displays = enumerate_displays(*this, display_planes);
-
+        try {
+            display_planes = enumerate_display_planes(*this);
+            displays = enumerate_displays(*this, display_planes);
+        } catch (std::exception& e) {
+            std::cerr << "ERROR while enumerating display planes for physical device " << driverName << " : " << e.what() << "\n";
+            display_planes = {};
+            displays = {};
+        }
         vkDestroyDevice(dev, nullptr);
         dev = VK_NULL_HANDLE;
     }
