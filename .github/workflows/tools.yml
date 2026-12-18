@@ -230,7 +230,7 @@ jobs:
                 -D ENABLE_ADDRESS_SANITIZER=ON \
                 -D UPDATE_DEPS_SKIP_EXISTING_INSTALL=ON \
                 -D UPDATE_DEPS_DIR=${{ github.workspace }}/external \
-                -D BUILD_WERROR=OFF # Disable warnings as unavoidable deprecation notice causes CI to fail
+                -D BUILD_WERROR=ON
 
             - run: cmake --build build
 
