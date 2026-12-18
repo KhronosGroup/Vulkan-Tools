@@ -1208,6 +1208,8 @@ std::string VkDriverIdString(VkDriverId value) {
             return "DRIVER_ID_AURORA_BOREALIS";
         case (VK_DRIVER_ID_MESA_DORAJI):
             return "DRIVER_ID_MESA_DORAJI";
+        case (VK_DRIVER_ID_MESA_ETNAVK):
+            return "DRIVER_ID_MESA_ETNAVK";
         default:
             return std::string("UNKNOWN_VkDriverId_value") + std::to_string(value);
     }
