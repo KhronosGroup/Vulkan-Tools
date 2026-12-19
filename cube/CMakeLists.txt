@@ -139,7 +139,7 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
         pkg_get_variable(WAYLAND_INCLUDE_DIRS wayland-client includedir)
 
         pkg_check_modules(WAYLAND_SCANNER REQUIRED wayland-scanner)
-        pkg_get_variable(WAYLAND_SCANNER_EXECUTABLE wayland-scanner wayland_scanner)
+        find_program(WAYLAND_SCANNER_EXECUTABLE wayland-scanner REQUIRED)
         message(DEBUG "WAYLAND_SCANNER_EXECUTABLE = ${WAYLAND_SCANNER_EXECUTABLE}")
 
         pkg_get_variable(WAYLAND_SCANNER_PATH wayland-scanner pkgdatadir)
