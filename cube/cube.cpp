@@ -1277,7 +1277,7 @@ void Demo::init(int argc, char **argv) {
 const char *Demo::init_xcb_connection() {
     xcb_library = initialize_xcb();
     if (NULL == xcb_library) {
-        return "Cannot load XLIB dynamic library.";
+        return "Cannot load XCB dynamic library.";
     }
     const xcb_setup_t *setup;
     xcb_screen_iterator_t iter;
