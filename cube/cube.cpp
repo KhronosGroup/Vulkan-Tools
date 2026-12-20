@@ -1307,6 +1307,17 @@ const char *Demo::init_xlib_connection() {
     if (NULL == xlib_library) {
         return "Cannot load XLIB dynamic library.";
     }
+
+    const char *display_envar = getenv("DISPLAY");
+    if (display_envar == nullptr || display_envar[0] == '\0') {
+        return "Environment variable DISPLAY requires a valid value.";
+    }
+
+    XInitThreads();
+    xlib_display = XOpenDisplay(nullptr);
+    if (xlib_display == nullptr) {
+        return "Cannot connect to the X server.";
+    }
     return NULL;
 }
 #endif
@@ -3211,15 +3222,6 @@ void Demo::create_window<WsiPlatform::win32>() {
 
 template <>
 void Demo::create_window<WsiPlatform::xlib>() {
-    const char *display_envar = getenv("DISPLAY");
-    if (display_envar == nullptr || display_envar[0] == '\0') {
-        printf("Environment variable DISPLAY requires a valid value.\nExiting ...\n");
-        fflush(stdout);
-        exit(1);
-    }
-
-    XInitThreads();
-    xlib_display = XOpenDisplay(nullptr);
     long visualMask = VisualScreenMask;
     int numberOfVisuals;
     XVisualInfo vInfoTemplate = {};

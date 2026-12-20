@@ -2837,15 +2837,6 @@ static void demo_create_window(struct demo *demo) {
 #endif
 #if defined(VK_USE_PLATFORM_XLIB_KHR)
 static void demo_create_xlib_window(struct demo *demo) {
-    const char *display_envar = getenv("DISPLAY");
-    if (display_envar == NULL || display_envar[0] == '\0') {
-        printf("Environment variable DISPLAY requires a valid value.\nExiting ...\n");
-        fflush(stdout);
-        exit(1);
-    }
-
-    XInitThreads();
-    demo->xlib_display = XOpenDisplay(NULL);
     long visualMask = VisualScreenMask;
     int numberOfVisuals;
     XVisualInfo vInfoTemplate = {};
@@ -3764,6 +3755,17 @@ static const char *demo_init_xlib_connection(struct demo *demo) {
     demo->xlib_library = initialize_xlib();
     if (NULL == demo->xlib_library) {
         return "Cannot load XLIB dynamic library.";
+    }
+
+    const char *display_envar = getenv("DISPLAY");
+    if (display_envar == NULL || display_envar[0] == '\0') {
+        return "Environment variable DISPLAY requires a valid value.";
+    }
+
+    XInitThreads();
+    demo->xlib_display = XOpenDisplay(NULL);
+    if (demo->xlib_display == NULL) {
+        return "Cannot connect to the X server.";
     }
     return NULL;
 }
