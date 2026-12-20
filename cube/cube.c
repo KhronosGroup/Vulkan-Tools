@@ -3734,7 +3734,7 @@ static const char *demo_init_xcb_connection(struct demo *demo) {
 
     const char *display_envar = getenv("DISPLAY");
     if (display_envar == NULL || display_envar[0] == '\0') {
-        return "Environment variable DISPLAY requires a valid value.n";
+        return "Environment variable DISPLAY requires a valid value.";
     }
 
     demo->connection = xcb_connect(NULL, &scr);
