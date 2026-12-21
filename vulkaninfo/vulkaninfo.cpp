@@ -799,8 +799,7 @@ AppDisplayPlane::AppDisplayPlane(AppGpu& gpu, uint32_t index, const VkDisplayPla
 std::vector<AppDisplayPlane> enumerate_display_planes(AppGpu& gpu) {
     std::vector<AppDisplayPlane> result;
     if (vkGetPhysicalDeviceDisplayPlanePropertiesKHR) {
-        auto planes = GetVector<VkDisplayPlanePropertiesKHR>("vkGetPhysicalDeviceDisplayPlanePropertiesKHR",
-                                                             vkGetPhysicalDeviceDisplayPlanePropertiesKHR, gpu.phys_device);
+        auto planes = GetDisplayPlaneProperties(gpu.inst, gpu.phys_device);
         for (uint32_t i = 0; i < planes.size(); i++) {
             result.emplace_back(gpu, i, planes[i]);
         }
@@ -849,8 +848,7 @@ std::vector<AppDisplay> enumerate_displays(AppGpu& gpu, const std::vector<AppDis
     std::vector<AppDisplay> result;
 
     if (vkGetPhysicalDeviceDisplayPropertiesKHR) {
-        auto properties = GetVector<VkDisplayPropertiesKHR>("vkGetPhysicalDeviceDisplayPropertiesKHR",
-                                                            vkGetPhysicalDeviceDisplayPropertiesKHR, gpu.phys_device);
+        auto properties = GetDisplayProperties(gpu.inst, gpu.phys_device);
 
         for (uint32_t i = 0; i < properties.size(); i++) {
             result.emplace_back(gpu, i, properties[i], all_planes);

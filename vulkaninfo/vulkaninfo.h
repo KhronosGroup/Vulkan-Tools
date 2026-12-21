@@ -760,7 +760,8 @@ struct AppInstance {
             }
 #endif
 #ifdef VK_USE_PLATFORM_DISPLAY_KHR
-            if (strcmp(VK_KHR_DISPLAY_EXTENSION_NAME, ext.extensionName) == 0) {
+            if (strcmp(VK_KHR_DISPLAY_EXTENSION_NAME, ext.extensionName) == 0 ||
+                strcmp(VK_KHR_GET_DISPLAY_PROPERTIES_2_EXTENSION_NAME, ext.extensionName) == 0) {
                 inst_extensions.push_back(ext.extensionName);
             }
             if (strcmp(VK_EXT_DIRECT_MODE_DISPLAY_EXTENSION_NAME, ext.extensionName) == 0) {
@@ -1221,14 +1222,41 @@ static void AppDestroyScreenWindow(AppInstance& inst) {
 
 //-----------------------------------------------------------
 //----------------------KHR DISPLAY--------------------------
+static std::vector<VkDisplayPropertiesKHR> GetDisplayProperties(const AppInstance& inst, VkPhysicalDevice phys_device) {
+    if (vkGetPhysicalDeviceDisplayProperties2KHR && inst.CheckExtensionEnabled(VK_KHR_GET_DISPLAY_PROPERTIES_2_EXTENSION_NAME)) {
+        VkDisplayProperties2KHR init{VK_STRUCTURE_TYPE_DISPLAY_PROPERTIES_2_KHR};
+        auto props =
+            GetVectorInit("vkGetPhysicalDeviceDisplayProperties2KHR", vkGetPhysicalDeviceDisplayProperties2KHR, init, phys_device);
+        std::vector<VkDisplayPropertiesKHR> result;
+        result.reserve(props.size());
+        for (const auto& prop : props) result.push_back(prop.displayProperties);
+        return result;
+    }
+    return GetVector<VkDisplayPropertiesKHR>("vkGetPhysicalDeviceDisplayPropertiesKHR", vkGetPhysicalDeviceDisplayPropertiesKHR,
+                                             phys_device);
+}
+
+static std::vector<VkDisplayPlanePropertiesKHR> GetDisplayPlaneProperties(const AppInstance& inst, VkPhysicalDevice phys_device) {
+    if (vkGetPhysicalDeviceDisplayPlaneProperties2KHR &&
+        inst.CheckExtensionEnabled(VK_KHR_GET_DISPLAY_PROPERTIES_2_EXTENSION_NAME)) {
+        VkDisplayPlaneProperties2KHR init{VK_STRUCTURE_TYPE_DISPLAY_PLANE_PROPERTIES_2_KHR};
+        auto props = GetVectorInit("vkGetPhysicalDeviceDisplayPlaneProperties2KHR", vkGetPhysicalDeviceDisplayPlaneProperties2KHR,
+                                   init, phys_device);
+        std::vector<VkDisplayPlanePropertiesKHR> result;
+        result.reserve(props.size());
+        for (const auto& prop : props) result.push_back(prop.displayPlaneProperties);
+        return result;
+    }
+    return GetVector<VkDisplayPlanePropertiesKHR>("vkGetPhysicalDeviceDisplayPlanePropertiesKHR",
+                                                  vkGetPhysicalDeviceDisplayPlanePropertiesKHR, phys_device);
+}
+
 #ifdef VK_USE_PLATFORM_DISPLAY_KHR
 static VkSurfaceKHR AppCreateDisplaySurface(AppInstance& inst, VkPhysicalDevice phys_device) {
-    auto all_display_props = GetVector<VkDisplayPropertiesKHR>("vkGetPhysicalDeviceDisplayPropertiesKHR",
-                                                               vkGetPhysicalDeviceDisplayPropertiesKHR, phys_device);
+    auto all_display_props = GetDisplayProperties(inst, phys_device);
     if (all_display_props.size() == 0) return VK_NULL_HANDLE;
 
-    auto all_plane_props = GetVector<VkDisplayPlanePropertiesKHR>("vkGetPhysicalDeviceDisplayPlanePropertiesKHR",
-                                                                  vkGetPhysicalDeviceDisplayPlanePropertiesKHR, phys_device);
+    auto all_plane_props = GetDisplayPlaneProperties(inst, phys_device);
     if (all_plane_props.size() == 0) THROW_VK_ERR("No display plane properties for physical device.", VK_ERROR_UNKNOWN);
 
     // Always use the first plane
