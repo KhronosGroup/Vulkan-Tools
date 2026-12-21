@@ -242,7 +242,7 @@ endif()
 
 if (COMPILE_CUBE_SHADERS)
     # Try to find glslang in system paths or in an SDK if the VULKAN_SDK env-var is set
-    find_program(GLSLANG_VALIDATOR names glslang glslangValidator HINTS $ENV{GLSLANG_INSTALL_DIR} $ENV{VULKAN_SDK}/bin $ENV{VULKAN_SDK}/Bin)
+    find_program(GLSLANG_VALIDATOR NAMES glslang glslangValidator REQUIRED HINTS $ENV{GLSLANG_INSTALL_DIR} $ENV{VULKAN_SDK}/bin $ENV{VULKAN_SDK}/Bin)
 
     add_custom_command(COMMENT "Compiling cube vertex shader"
                     OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/cube.vert.inc
