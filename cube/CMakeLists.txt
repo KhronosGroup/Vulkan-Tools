@@ -256,6 +256,10 @@ if (COMPILE_CUBE_SHADERS)
                             ${PROJECT_SOURCE_DIR}/cube/cube.frag
                     MAIN_DEPENDENCY ${PROJECT_SOURCE_DIR}/cube/cube.frag
                     DEPENDS ${PROJECT_SOURCE_DIR}/cube/cube.frag ${GLSLANG_VALIDATOR})
+
+    add_custom_target(cube_shaders DEPENDS
+        ${CMAKE_CURRENT_SOURCE_DIR}/cube.vert.inc
+        ${CMAKE_CURRENT_SOURCE_DIR}/cube.frag.inc)
 endif()
 
 if(WIN32)
@@ -332,6 +336,9 @@ endif()
 target_compile_definitions(vkcube PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_include_directories(vkcube PRIVATE .)
 target_link_libraries(vkcube ${CMAKE_DL_LIBS} Vulkan::Headers)
+if (COMPILE_CUBE_SHADERS)
+    add_dependencies(vkcube cube_shaders)
+endif()
 
 if(WIN32 AND MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     target_link_options(vkcube PRIVATE /LARGEADDRESSAWARE)
@@ -408,6 +415,9 @@ endif()
 target_include_directories(vkcubepp PRIVATE .)
 target_compile_definitions(vkcubepp PRIVATE ${ENABLED_CUBE_PLATFORMS})
 target_link_libraries(vkcubepp ${CMAKE_DL_LIBS} Vulkan::Headers)
+if (COMPILE_CUBE_SHADERS)
+    add_dependencies(vkcubepp cube_shaders)
+endif()
 
 if(APPLE)
     install(
