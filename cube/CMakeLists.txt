@@ -240,6 +240,7 @@ if(NOT DEFINED ENABLED_CUBE_PLATFORMS)
         message(FATAL_ERROR "There are no supported WSI platforms on this system, vkcube requires a WSI platform be available to be able to render its output")
 endif()
 
+option(COMPILE_CUBE_SHADERS "Regenerate the checked-in cube SPIR-V when the shaders change" OFF)
 if (COMPILE_CUBE_SHADERS)
     # Try to find glslang in system paths or in an SDK if the VULKAN_SDK env-var is set
     find_program(GLSLANG_VALIDATOR NAMES glslang glslangValidator REQUIRED HINTS $ENV{GLSLANG_INSTALL_DIR} $ENV{VULKAN_SDK}/bin $ENV{VULKAN_SDK}/Bin)
