@@ -18,6 +18,7 @@
 
 #import "DemoViewController.h"
 #import <QuartzCore/CAMetalLayer.h>
+#import <QuartzCore/CADisplayLink.h>
 
 #include "cube.c"
 
@@ -25,7 +26,7 @@
 #pragma mark DemoViewController
 
 @implementation DemoViewController {
-    CVDisplayLinkRef _displayLink;
+    CADisplayLink* _displayLink;
     struct demo demo;
     NSTimer* _timer;
 }
@@ -36,7 +37,10 @@
 }
 
 - (void)quit {
-    CVDisplayLinkRelease(_displayLink);
+    // The display link retains its target (self), so it must be invalidated to break that cycle.
+    [_displayLink invalidate];
+    [_displayLink release];
+    _displayLink = nil;
     demo_cleanup(&demo);
 }
 
@@ -63,11 +67,10 @@
                                             userInfo: self
                                              repeats: YES];
 
-    // Start the rendering loop
-    CVDisplayLinkCreateWithActiveCGDisplays(&_displayLink);
-    CVDisplayLinkSetOutputCallback(_displayLink, &DisplayLinkCallback, &demo);
-    CVDisplayLinkStart(_displayLink);
-
+    // Start the rendering loop. The display link tracks the screen the view is on and calls
+    // renderFrame: on the main thread once per refresh.
+    _displayLink = [[self.view displayLinkWithTarget:self selector:@selector(renderFrame:)] retain];
+    [_displayLink addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
 }
 
 // Close the window if the demo is in a Quit state
@@ -79,16 +82,12 @@
 
 #pragma mark Display loop callback function
 
-/** Rendering loop callback function for use with a CVDisplayLink. */
-static CVReturn DisplayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeStamp* now,
-                                    const CVTimeStamp* outputTime,
-                                    CVOptionFlags flagsIn, CVOptionFlags* flagsOut, void* target) {
-    struct demo* demo = (struct demo*)target;
-    demo_run(demo);
-    if (demo->quit) {
-        CVDisplayLinkStop(displayLink);
+/** Rendering loop callback, invoked by the CADisplayLink on the main thread. */
+- (void)renderFrame:(CADisplayLink*)sender {
+    demo_run(&demo);
+    if (demo.quit) {
+        sender.paused = YES;
     }
-    return kCVReturnSuccess;
 }
 
 @end
