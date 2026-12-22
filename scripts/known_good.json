@@ -29,7 +29,7 @@
             "sub_dir": "KosmicKrisp",
             "build_dir": "KosmicKrisp/download",
             "install_dir": "KosmicKrisp/install",
-            "release": "v1.4.368.0",
+            "release": "v1.4.370.0",
             "build_platforms": [
                 "darwin"
             ]
