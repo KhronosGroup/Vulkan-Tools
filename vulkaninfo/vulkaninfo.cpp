@@ -35,6 +35,12 @@
 #endif
 #include "vulkaninfo.hpp"
 
+// DO NOT MERGE: this file deliberately fails CI, differently on each platform,
+// to test how CI results are reported.
+#if defined(__APPLE__)
+#error "DO NOT MERGE: deliberate macOS build failure, to test CI reporting"
+#endif
+
 // Used to sort the formats into buckets by their properties.
 std::unordered_map<PropFlags, std::set<VkFormat>> FormatPropMap(AppGpu& gpu) {
     std::unordered_map<PropFlags, std::set<VkFormat>> map;
@@ -1640,6 +1646,11 @@ int main(int argc, char** argv) {
 
 #ifdef _WIN32
     if (parse_data.output_category == OutputCategory::text && !parse_data.print_to_file) wait_for_console_destroy();
+#endif
+
+#if defined(__linux__)
+    std::cerr << "DO NOT MERGE: deliberate Linux failure, to test CI reporting\n";
+    return_code = 1;
 #endif
 
     return return_code;
