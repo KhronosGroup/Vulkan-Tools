@@ -1507,14 +1507,44 @@ int main(int argc, char** argv) {
         AppInstance instance = {};
         SetupWindowExtensions(instance);
 
+#if defined(VULKANINFO_WSI_ENABLED)
+        // Declared before gpus/surfaces so shared surfaces and windows are destroyed after
+        // AppSurface/AppGpu objects and before ~AppInstance() on every exit path.
+        struct SurfaceCleanupGuard {
+            AppInstance& instance;
+            std::vector<size_t> created_window_indices;
+
+            ~SurfaceCleanupGuard() {
+                for (auto& surface_extension : instance.surface_extensions) {
+                    // If the surface is shared across physical devices then we have to destroy it here as there's a single shared
+                    // surface for the AppInstance object (contrarily to per physical device surfaces that are maintained by
+                    // AppGpu).
+                    if (surface_extension.create_surface && surface_extension.surface != VK_NULL_HANDLE) {
+                        vkDestroySurfaceKHR(instance.instance, surface_extension.surface, nullptr);
+                        surface_extension.surface = VK_NULL_HANDLE;
+                    }
+                }
+                // Destroy only windows whose create_window succeeded, since some backends do not null-check handles.
+                for (size_t idx : created_window_indices) {
+                    auto& surface_extension = instance.surface_extensions[idx];
+                    if (surface_extension.destroy_window) {
+                        surface_extension.destroy_window(instance);
+                    }
+                }
+            }
+        } surface_cleanup_guard{instance, {}};
+#endif  // defined(VULKANINFO_WSI_ENABLED)
+
         auto phys_devices = instance.FindPhysicalDevices();
 
 #if defined(VULKANINFO_WSI_ENABLED)
-        for (auto& surface_extension : instance.surface_extensions) {
+        for (size_t i = 0; i < instance.surface_extensions.size(); ++i) {
+            auto& surface_extension = instance.surface_extensions[i];
             // If the surface extension has a create_window function then call it to create the single shared window
             if (surface_extension.create_window) {
                 try {
                     surface_extension.create_window(instance);
+                    surface_cleanup_guard.created_window_indices.push_back(i);
                 } catch (std::exception& e) {
                     std::cerr << "ERROR while creating window for surface extension " << surface_extension.name << " : " << e.what()
                               << "\n";
@@ -1612,20 +1642,6 @@ int main(int argc, char** argv) {
 
         // Clean up the AppSurface objects to destroy the underlying VkSurfaceKHR objects
         surfaces.clear();
-
-#if defined(VULKANINFO_WSI_ENABLED)
-        for (auto& surface_extension : instance.surface_extensions) {
-            // If the surface is shared across physical devices then we have to destroy it here as there's a single shared
-            // surface for the AppInstance object (contrarily to per physical device surfaces that are maintained by AppSurface)
-            if (surface_extension.create_surface) {
-                vkDestroySurfaceKHR(instance.instance, surface_extension.surface, nullptr);
-            }
-            // If the surface extension has a destroy_window function then call it to destroy the single shared window
-            if (surface_extension.destroy_window) {
-                surface_extension.destroy_window(instance);
-            }
-        }
-#endif  // defined(VULKANINFO_WSI_ENABLED)
     } catch (std::exception& e) {
         // Print the error to stderr and leave all outputs in a valid state (mainly for json)
         std::cerr << "ERROR at " << e.what() << "\n";
